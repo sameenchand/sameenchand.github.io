@@ -424,6 +424,7 @@ const commands = [
 
     { group: 'Research', label: 'Micromobility poster (PDF)', hint: '↗', run: open('papers/micromobility-poster.pdf'), keywords: 'reu alabama yolo' },
 
+    { group: 'Writing', label: 'Counting scooters with campus cameras', hint: 'post', run: nav('blog-micromobility.html'), keywords: 'reu yolo computer vision micromobility bytetrack' },
     { group: 'Writing', label: 'Building the quality layer for MCP', hint: 'post', run: nav('blog-mcp-playground.html') },
     { group: 'Writing', label: 'Detecting buggy code with ML',       hint: 'post', run: nav('blog-defect-detection.html'), keywords: 'codebert defect' },
     { group: 'Writing', label: 'Quick revision on Git and GitHub',   hint: 'post', run: nav('blog-git-github.html') },

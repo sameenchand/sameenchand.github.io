@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counting Scooters with the Cameras a Campus Already Has - Sameen Chand</title>
+    <meta name="description" content="How I built a system that turns five campus traffic cameras into a 24/7 micromobility counter: merging seven datasets, training a six-class YOLO11s detector, and counting each rider exactly once.">
+    <link rel="canonical" href="https://sameenchand.com.np/blog-micromobility.html">
+    <meta property="og:title" content="Counting Scooters with the Cameras a Campus Already Has - Sameen Chand">
+    <meta property="og:description" content="How I built a system that turns five campus traffic cameras into a 24/7 micromobility counter: merging seven datasets, training a six-class YOLO11s detector, and counting each rider exactly once.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sameenchand.com.np/blog-micromobility.html">
+    <meta property="og:image" content="https://sameenchand.com.np/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#11100e" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d4361c'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
+    <script>
+        // Apply saved theme before paint to avoid a flash
+        try {
+            const t = localStorage.getItem('theme');
+            if (t) document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+</head>
+<body>
+
+    <a class="skip-link" href="#post">Skip to content</a>
+
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <a href="index.html" class="wordmark">Sameen Chand</a>
+            <nav class="masthead-nav" aria-label="Sections">
+                <a href="index.html#work">Work</a>
+                <a href="index.html#research">Research</a>
+                <a href="index.html#markets">Markets</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#writing" class="active">Writing</a>
+                <a href="index.html#about">About</a>
+            </nav>
+            <div class="masthead-tools">
+                <button class="kbd-btn" id="palette-open" type="button" aria-haspopup="dialog" aria-controls="palette">
+                    <span class="kbd-btn-label">Menu</span>
+                    <kbd class="kbd-hint"><span class="mod-key">⌘</span>K</kbd>
+                </button>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="post" class="post">
+        <div class="post-wrap">
+
+            <a href="index.html#writing" class="back-link"><span aria-hidden="true">←</span> All writing</a>
+
+            <header class="article-header">
+                <div class="article-tags">
+                    <span class="article-tag">Computer Vision</span>
+                    <span class="article-tag">YOLO11</span>
+                    <span class="article-tag">ByteTrack</span>
+                    <span class="article-tag">Research</span>
+                </div>
+                <h1 class="article-title">Counting Scooters with the Cameras a Campus Already Has</h1>
+                <div class="article-meta">
+                    <span>Sameen Chand</span>
+                    <span>July 2026</span>
+                    <span>TRIP Lab REU · University of Alabama</span>
+                    <span>9 min read</span>
+                </div>
+                <div class="article-links">
+                    <a href="papers/micromobility-poster.pdf" target="_blank" rel="noopener" class="btn btn-solid">Poster (PDF)</a>
+                    <a href="index.html#research" class="btn btn-line">Research summary</a>
+                </div>
+            </header>
+
+            <article class="article-body">
+
+                <p>E-bicycle injuries in the United States rose 293% between 2019 and 2022, and e-scooter injuries rose 88%. Most of that growth is among young adults, which is to say the people on a college campus. Yet almost nobody measures how scooters and bikes are ridden on campus. The usual tools are a person with a clipboard or a survey, and both are slow, small and biased.</p>
+
+                <p>I spent the summer of 2026 at the University of Alabama's TRIP Lab, in the Autonomous and Connected Transportation REU, building the measuring instrument instead: a system that watches intersections through cameras the university already owns and logs who rides what, every second, all day. This is how it works, what it gets right, and where it still fails.</p>
+
+                <div class="stat-grid">
+                    <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">Live camera feeds</div></div>
+                    <div class="stat-card"><div class="stat-num">~27k</div><div class="stat-label">Training images, 7 datasets</div></div>
+                    <div class="stat-card"><div class="stat-num">0.86</div><div class="stat-label">mAP@50, validation</div></div>
+                    <div class="stat-card"><div class="stat-num">0.74</div><div class="stat-label">mAP@50, held-out test</div></div>
+                </div>
+
+                <hr class="article-divider">
+
+                <h2>The pipeline</h2>
+
+                <p>Everything runs unattended on one lab computer with an RTX 5060 (8 GB).</p>
+
+<pre class="term">Campus CCTV, 5 RTSP feeds
+      |
+FrameReader thread per camera   <span class="comment"># always hands over the newest frame</span>
+      |
+YOLO11s, 6 custom classes       <span class="comment"># one model instance per camera</span>
+      |
+ByteTrack                       <span class="comment"># persistent ID per object</span>
+      |
+unique-count logic
+      |
+      +--> annotated video, rotated hourly
+      +--> CSV, one row per second per camera</pre>
+
+                <p>The detector knows six classes. Three are the things being counted (<code>scooter</code>, <code>bicycle</code>, <code>e_bicycle</code>), one supports the counting (<code>person</code>), and two describe behaviour (<code>with_helmet</code>, <code>without_helmet</code>).</p>
+
+                <h2>Building the dataset</h2>
+
+                <p>There is no public dataset with all six classes, so I merged seven: five scooter, helmet and person sets, plus an e-bike set and a bicycle set added for the second version of the model. Each one names its classes differently. One calls a scooter <code>escooter</code>, another <code>electricscooter</code>; one spells bicycle <code>Bycycle</code>; one ships LabelMe JSON instead of YOLO text files.</p>
+
+                <p>The merge script does four things:</p>
+                <ul>
+                    <li><strong>One class map.</strong> Every label is lowercased and mapped into the six-class scheme. Classes I don't want (bollards, motorbikes, cars) are dropped.</li>
+                    <li><strong>Format conversion.</strong> The LabelMe set is converted to YOLO boxes on the fly and split 70/15/15 with a fixed seed.</li>
+                    <li><strong>MD5 deduplication.</strong> Every image is hashed and checked against the hashes already seen. The same picture cannot land in both the training and the test split, and duplicates across datasets disappear.</li>
+                    <li><strong>One output layout</strong> with train, validation and test folders that the trainer reads directly.</li>
+                </ul>
+
+                <p>The deduplication step matters more than it looks. Public datasets copy from each other, and a duplicated image across splits makes test scores look better than they are.</p>
+
+                <div class="figure-block">
+                    <img src="assets/blog/micromobility/class-distribution.png" width="1400" height="798" alt="Bar chart of training label counts: scooter 9,975, without_helmet 6,724, person 2,835, e_bicycle 938, with_helmet 865, bicycle 409" loading="lazy">
+                    <p class="figure-caption">Label instances in the training split. Scooter has about 24 times as many examples as bicycle, and that imbalance explains most of the results below.</p>
+                </div>
+
+                <h2>Training</h2>
+
+                <p>The model is YOLO11s. Rather than start from generic weights, I fine-tuned from the project's earlier scooter-only model, so the backbone kept what it knew about scooters and only the detection head was re-initialised for six classes. It trained for 100 epochs at 640 px, batch 16, on the same RTX 5060 that runs it in production. Validation mAP@50 went from 0.75 after the first epoch to 0.86 by epoch 50 and then flattened; the last fifty epochs bought almost nothing.</p>
+
+                <h2>Results, and why I report two numbers</h2>
+
+                <p>The validation score is 0.86 mAP@50. The held-out test score is 0.74. I report both because the gap is the finding.</p>
+
+                <table class="results-table">
+                    <thead><tr><th>Class</th><th>AP@50, validation</th><th>AP@50, test</th></tr></thead>
+                    <tbody>
+                        <tr><td>scooter</td><td>0.972</td><td>0.970</td></tr>
+                        <tr><td>person</td><td>0.934</td><td>0.869</td></tr>
+                        <tr><td>with_helmet</td><td>0.880</td><td>0.865</td></tr>
+                        <tr><td>e_bicycle</td><td>no validation examples</td><td>0.690</td></tr>
+                        <tr><td>without_helmet</td><td>0.607</td><td>0.615</td></tr>
+                        <tr><td>bicycle</td><td>0.925</td><td>0.433</td></tr>
+                        <tr><td><strong>All classes</strong></td><td><strong>0.864</strong></td><td><strong>0.741</strong></td></tr>
+                    </tbody>
+                </table>
+
+                <div class="figure-block">
+                    <img src="assets/blog/micromobility/per-class-ap.png" width="1400" height="767" alt="Per-class average precision at IoU 0.50 on the test set, from 0.970 for scooter down to 0.433 for bicycle" loading="lazy">
+                    <p class="figure-caption">Per-class AP@50 on the test set. Performance follows the amount of training data almost exactly.</p>
+                </div>
+
+                <p>Scooters are solved: 0.97 on both splits, from nearly ten thousand examples. Bicycle is the opposite. It scores 0.93 on validation and 0.43 on test, which is what 409 training examples buys you: a model that memorised the bicycles it saw. The e-bicycle class had essentially no validation examples at all, so its only honest number is the test one.</p>
+
+                <div class="figure-block">
+                    <img src="assets/blog/micromobility/confusion-matrix-test.png" width="1400" height="1262" alt="Normalized confusion matrix on the test set" loading="lazy">
+                    <p class="figure-caption">Normalised confusion matrix on the test set. The weak spot is <code>without_helmet</code>, which trades places with the background in both directions.</p>
+                </div>
+
+                <div class="callout warning">
+                    <strong>The helmet problem.</strong> Recall on <code>without_helmet</code> is only 0.56 on validation: the model misses close to half of bare-headed riders and also sees bare heads in empty background. The class has plenty of labels, but they are noisy. Until that is fixed, helmet-compliance numbers from this system should not be trusted.
+                </div>
+
+                <h2>Counting each rider exactly once</h2>
+
+                <p>Detection gives you boxes per frame. Research needs counts of riders. Getting from one to the other was the hardest correctness problem in the project, because naive counting goes wrong in three separate ways.</p>
+
+                <h3>1. Flicker</h3>
+                <p>A detector will occasionally see a scooter for a single frame that isn't there. So a track has to survive four consecutive frames before it counts. Blips die first.</p>
+
+                <h3>2. Reconnects</h3>
+                <p>Network cameras drop and come back. When a stream reconnects, the tracker starts numbering from 1 again, and the scooter that was ID 5 becomes ID 1 and gets counted twice. I key every count on <code>(reconnect_id, track_id, class)</code>, so a new connection opens a new namespace.</p>
+
+                <h3>3. Occlusion</h3>
+                <p>A rider passes behind a tree or a bus, the tracker loses them, and they come out the other side with a new ID. The fix is in the tracker configuration: hold a lost track for 60 frames (two seconds) instead of the default 30, and require a stricter match so IDs switch less often.</p>
+
+<pre class="term"><span class="comment"># bytetrack_campus.yaml</span>
+tracker_type: bytetrack
+track_high_thresh: 0.45   <span class="comment"># relaxed for overhead angles</span>
+track_low_thresh:  0.10
+new_track_thresh:  0.55
+track_buffer:      60     <span class="comment"># 2 s at 30 fps, the key change</span>
+match_thresh:      0.85   <span class="comment"># stricter matching, fewer ID switches</span></pre>
+
+                <p>Two smaller details keep the system honest over a 24-hour run. Each camera gets its own model instance, so one camera's tracker state can never leak into another's. And each reader thread drains the stream buffer before handing over a frame, so the detector always sees the present rather than a frame from a second ago.</p>
+
+                <h2>What the researchers get</h2>
+
+                <p>One CSV per camera with one row per second. Each row has a millisecond timestamp and, for every class, how many are visible now and how many unique ones have passed this session. That is about 432,000 rows a day per camera. Annotated video is saved alongside in hourly files, both as an archive and as the raw material for the next round of training.</p>
+
+                <h2>What doesn't work yet</h2>
+
+                <ul>
+                    <li><strong>The domain gap.</strong> This is the big one. The training images are mostly standing kick scooters and catalogue photos of e-bikes on white backgrounds. The campus fleet is seated rental scooters seen from an overhead camera. The model has to be fine-tuned on real campus footage before its counts mean much there.</li>
+                    <li><strong>Summer.</strong> I trained and tested while most students were away, so there were few riders to validate against.</li>
+                    <li><strong>Class imbalance.</strong> Bicycle, e-bicycle and helmet classes need many more examples.</li>
+                    <li><strong>Overfitting to validation.</strong> The 0.86 to 0.74 drop says some of the validation score is memorisation.</li>
+                </ul>
+
+                <div class="callout">
+                    <strong>What I would do next.</strong> Collect and label footage from these exact cameras once the fall semester brings riders back, fine-tune a third version on it, and add zones for road, crosswalk and sidewalk so the system can report where people ride, not only how many.
+                </div>
+
+                <h2>What I took from it</h2>
+
+                <p>The model was the smaller half of the work. Most of the engineering went into the parts around it: making seven datasets agree with each other, keeping duplicates out of the test set, and making a count survive a dropped camera feed. And the most useful line on the poster turned out to be the unflattering one, the test score next to the validation score.</p>
+
+                <p><em>This was team research at the TRIP Lab, presented as a poster at the University of Alabama REU symposium with P. Pawar, A. Hudson, B. McManus, A. Yoder and D. Stavrinos. I built the detection model, the dataset pipeline and the counting system. Training data came from the Roboflow Universe community and the University of Virginia's ScooterDet dataset, used under their published licences.</em></p>
+
+            </article>
+
+        </div>
+    </main>
+
+    <footer class="post-foot">
+        <div class="wrap post-foot-inner">
+            <span>© <span id="year">2026</span> Sameen Chand</span>
+            <span class="post-foot-links">
+                <a href="index.html">Home</a>
+                <a href="mailto:sameen.chand@usm.edu" id="email-link">Email</a>
+                <a href="https://github.com/sameenchand" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/sameenchand/" target="_blank" rel="noopener">LinkedIn</a>
+            </span>
+        </div>
+    </footer>
+
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
+        <div class="palette-backdrop" data-close></div>
+        <div class="palette-panel">
+            <input class="palette-input" id="palette-input" type="text" placeholder="Jump to a section, project or action…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+            <ul class="palette-list" id="palette-list" role="listbox"></ul>
+            <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="main.js" defer></script>
+</body>
+</html>

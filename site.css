@@ -1351,6 +1351,7 @@ em { font-style: italic; }
 .desk-link:hover { color: var(--accent); }
 
 /* poster thumbnail in the research list */
+.paper-more { margin-top: 14px; font-size: 14px; }
 .poster-thumb { display: inline-block; margin-top: 18px; max-width: 340px; border: 1px solid var(--rule); background: #fff; transition: border-color 0.15s, transform 0.25s cubic-bezier(.2,.8,.2,1); }
 .poster-thumb:hover { border-color: var(--ink); transform: translateY(-3px) rotate(-0.4deg); }
 .poster-thumb img { display: block; width: 100%; height: auto; }

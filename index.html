@@ -393,6 +393,7 @@
                                 <img src="assets/micromobility-poster.jpg" width="1400" height="1050" loading="lazy" alt="Research poster: AI-Powered Real-Time Micromobility Detection on a College Campus">
                                 <span>Open the poster (PDF) ↗</span>
                             </a>
+                            <p class="paper-more"><a href="blog-micromobility.html" class="link-primary">Read the full write-up →</a></p>
                         </div>
                         <table class="mini">
                             <tbody>
@@ -400,6 +401,21 @@
                                 <tr><th scope="row">mAP@50, validation</th><td>0.86</td></tr>
                                 <tr><th scope="row">mAP@50, held-out test</th><td>0.74</td></tr>
                                 <tr><th scope="row">Recall on riders without helmets</th><td>0.56</td></tr>
+                            </tbody>
+                        </table>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-head">
+                            <span class="paper-kind">REU pipeline · University of Alabama · 2026</span>
+                            <h3>Finding sag and crest curves at intersections from public elevation data</h3>
+                            <p>A second REU project. Given the coordinates of an intersection and the roads meeting it, the pipeline pulls LiDAR-derived elevations from the USGS 3DEP service, works out which arms form the through-road by their angles, computes the incoming and outgoing grades over Haversine distances, and labels the vertical curve as a sag or a crest with a severity level from 1 to 3. It also draws a 2D elevation profile for every intersection.</p>
+                        </div>
+                        <table class="mini">
+                            <tbody>
+                                <tr><th scope="row">Intersections processed</th><td>497</td></tr>
+                                <tr><th scope="row">Elevation source</th><td>USGS 3DEP, 1–3 m</td></tr>
+                                <tr><th scope="row">Classifier</th><td>A = G1 − G2</td></tr>
+                                <tr><th scope="row">Flat below</th><td>0.90 m change</td></tr>
                             </tbody>
                         </table>
                     </li>
@@ -632,6 +648,13 @@
                     <h2>Writing</h2>
                 </header>
                 <ul class="writing-list">
+                    <li>
+                        <a href="blog-micromobility.html">
+                            <span class="writing-date">Jul 2026</span>
+                            <span class="writing-title">Counting scooters with the cameras a campus already has</span>
+                            <span class="writing-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
                     <li>
                         <a href="blog-defect-detection.html">
                             <span class="writing-date">May 2026</span>
