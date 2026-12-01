@@ -10,19 +10,6 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ── Palette preview ───────────────────────────────────────────────────────────
-// ?palette=cobalt|forest|amber|mono tries another colour set; ?palette=default clears it
-const PALETTES = ['cobalt', 'forest', 'amber', 'mono'];
-function setPalette(name) {
-    if (PALETTES.includes(name)) root.dataset.palette = name; else delete root.dataset.palette;
-    try { name && name !== 'default' ? sessionStorage.setItem('palette', name) : sessionStorage.removeItem('palette'); } catch (e) {}
-}
-{
-    let wanted = new URLSearchParams(window.location.search).get('palette');
-    try { wanted = wanted || sessionStorage.getItem('palette'); } catch (e) {}
-    if (wanted) setPalette(wanted);
-}
-
 // ── Toast ──────────────────────────────────────────────────────────────────────
 const toast = document.getElementById('toast');
 let toastTimer;
@@ -448,11 +435,6 @@ const commands = [
             .then(() => showToast('Email copied'))
             .catch(() => { window.location.href = emailHref; });
     } },
-    { group: 'Palette preview', label: 'Vermilion on paper (current)', hint: 'colour', keywords: 'palette color theme', run: () => setPalette('default') },
-    { group: 'Palette preview', label: 'Cobalt on cool white', hint: 'colour', keywords: 'palette color theme blue', run: () => setPalette('cobalt') },
-    { group: 'Palette preview', label: 'Forest green on paper', hint: 'colour', keywords: 'palette color theme green', run: () => setPalette('forest') },
-    { group: 'Palette preview', label: 'Amber terminal', hint: 'colour', keywords: 'palette color theme amber dark', run: () => setPalette('amber') },
-    { group: 'Palette preview', label: 'Black and white with orange', hint: 'colour', keywords: 'palette color theme mono', run: () => setPalette('mono') },
     { group: 'Actions', label: 'Toggle dark mode', hint: 'theme', keywords: 'light dark theme', run: toggleTheme },
     { group: 'Actions', label: 'Reseed the hero simulation', hint: 'fig. 0', keywords: 'gbm random paths chart', run: () => {
         const reseed = document.getElementById('sim-reseed');
