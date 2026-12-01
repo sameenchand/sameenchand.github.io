@@ -1,0 +1,332 @@
+// ── Setup ──────────────────────────────────────────────────────────────────────
+const root = document.documentElement;
+root.classList.add('js');
+
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+if (!isMac) document.querySelectorAll('.mod-key').forEach(el => { el.textContent = 'Ctrl+'; });
+
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── Toast ──────────────────────────────────────────────────────────────────────
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+// ── Theme ──────────────────────────────────────────────────────────────────────
+function currentTheme() {
+    return root.dataset.theme
+        || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+
+function toggleTheme() {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+}
+
+document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+
+// ── Masthead: border on scroll + active section ───────────────────────────────
+const masthead = document.querySelector('.masthead');
+window.addEventListener('scroll', () => {
+    masthead.classList.toggle('scrolled', window.scrollY > 8);
+}, { passive: true });
+
+const navLinks = [...document.querySelectorAll('.masthead-nav a')];
+const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(a => a.classList.toggle('active', a.hash === '#' + entry.target.id));
+    });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id], footer[id]').forEach(s => sectionObserver.observe(s));
+
+// ── Reveal on scroll ───────────────────────────────────────────────────────────
+const revealTargets = document.querySelectorAll(
+    '.section-head, .feature, .work-row, .paper, .quant-card, .ledger li, .split > div, .writing-list li, .about-grid > div'
+);
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+revealTargets.forEach(el => {
+    el.classList.add('reveal');
+    revealObserver.observe(el);
+});
+
+// ── Hero figure: simulated price paths ────────────────────────────────────────
+// Geometric Brownian motion, S(t+dt) = S(t) * exp((mu - sigma^2/2) dt + sigma sqrt(dt) Z).
+// Purely decorative, and labelled as simulated in the caption.
+(function simulatePaths() {
+    const canvas = document.getElementById('sim');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const seedLabel = document.getElementById('sim-seed');
+
+    const PATHS = 32, STEPS = 252, MU = 0.07, SIGMA = 0.18, DT = 1 / STEPS;
+    let seed = 7;
+    let paths = [];
+    let frame = 0;
+
+    // mulberry32: tiny seeded PRNG so a given seed always draws the same picture
+    function rng(a) {
+        return () => {
+            a |= 0; a = a + 0x6D2B79F5 | 0;
+            let t = Math.imul(a ^ a >>> 15, 1 | a);
+            t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+            return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+    }
+
+    function build() {
+        const rand = rng(seed);
+        const normal = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+        const drift = (MU - SIGMA * SIGMA / 2) * DT;
+        const vol = SIGMA * Math.sqrt(DT);
+        paths = Array.from({ length: PATHS }, () => {
+            const p = [1];
+            for (let i = 1; i <= STEPS; i++) p.push(p[i - 1] * Math.exp(drift + vol * normal()));
+            return p;
+        });
+    }
+
+    function draw(upTo) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const styles = getComputedStyle(root);
+        const ink = styles.getPropertyValue('--ink').trim();
+        const accent = styles.getPropertyValue('--accent').trim();
+
+        let lo = Infinity, hi = -Infinity;
+        paths.forEach(p => p.forEach(v => { if (v < lo) lo = v; if (v > hi) hi = v; }));
+        const pad = 14;
+        const x = i => (i / STEPS) * w;
+        const y = v => h - pad - ((v - lo) / (hi - lo)) * (h - pad * 2);
+
+        // starting level
+        ctx.strokeStyle = ink;
+        ctx.globalAlpha = 0.25;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 5]);
+        ctx.beginPath(); ctx.moveTo(0, y(1)); ctx.lineTo(w, y(1)); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.globalAlpha = 0.3;
+        paths.forEach(p => {
+            ctx.beginPath();
+            for (let i = 0; i <= upTo; i++) i ? ctx.lineTo(x(i), y(p[i])) : ctx.moveTo(x(i), y(p[i]));
+            ctx.stroke();
+        });
+
+        // cross-sectional mean
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 1.75;
+        ctx.beginPath();
+        for (let i = 0; i <= upTo; i++) {
+            const mean = paths.reduce((sum, p) => sum + p[i], 0) / PATHS;
+            i ? ctx.lineTo(x(i), y(mean)) : ctx.moveTo(x(i), y(mean));
+        }
+        ctx.stroke();
+    }
+
+    let shown = STEPS;
+    function play() {
+        cancelAnimationFrame(frame);
+        if (prefersReducedMotion) { shown = STEPS; draw(shown); return; }
+        shown = 0;
+        const tick = () => {
+            shown = Math.min(STEPS, shown + 5);
+            draw(shown);
+            if (shown < STEPS) frame = requestAnimationFrame(tick);
+        };
+        tick();
+    }
+
+    function reseed() {
+        seed = seed % 999 + 1;
+        seedLabel.textContent = seed;
+        build();
+        play();
+    }
+
+    build();
+    play();
+    canvas.addEventListener('click', reseed);
+    document.getElementById('sim-reseed').addEventListener('click', reseed);
+    window.addEventListener('resize', () => draw(shown));
+    // repaint with the new ink colour when the theme flips
+    new MutationObserver(() => draw(shown)).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw(shown));
+})();
+
+// ── Command palette ────────────────────────────────────────────────────────────
+const palette      = document.getElementById('palette');
+const paletteInput = document.getElementById('palette-input');
+const paletteList  = document.getElementById('palette-list');
+const openButton   = document.getElementById('palette-open');
+const emailHref    = document.getElementById('email-link').getAttribute('href');
+
+// sections live on the home page, so from a post we navigate there instead of scrolling
+const go = hash => () => {
+    const target = document.querySelector(hash);
+    if (target) target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    else window.location.href = 'index.html' + hash;
+};
+const open = url  => () => window.open(url, '_blank', 'noopener');
+const nav  = url  => () => { window.location.href = url; };
+
+const commands = [
+    { group: 'Sections', label: 'Selected work',  hint: '§ 01', run: go('#work') },
+    { group: 'Sections', label: 'Research',       hint: '§ 02', run: go('#research'), keywords: 'papers posters' },
+    { group: 'Sections', label: 'Markets & quantitative work', hint: '§ 03', run: go('#markets'), keywords: 'quant finance stocks risk' },
+    { group: 'Sections', label: 'Experience',     hint: '§ 04', run: go('#experience') },
+    { group: 'Sections', label: 'Writing',        hint: '§ 05', run: go('#writing'), keywords: 'blog posts' },
+    { group: 'Sections', label: 'About',          hint: '§ 06', run: go('#about') },
+    { group: 'Sections', label: 'Contact',        hint: '§ 07', run: go('#contact') },
+
+    { group: 'Projects', label: 'MCP Playground — live',   hint: '↗', run: open('https://www.mcpplayground.tech/'), keywords: 'mcp mcpx' },
+    { group: 'Projects', label: 'mcpx on npm',             hint: '↗', run: open('https://www.npmjs.com/package/@samsec/mcpx'), keywords: 'lint cli census' },
+    { group: 'Projects', label: 'EDT platform — live',     hint: '↗', run: open('https://edtra.aquaview.org/'), keywords: 'noaa iaas agents' },
+    { group: 'Projects', label: 'Portsight — live',        hint: '↗', run: open('https://portsight-sandy.vercel.app'), keywords: 'fog ports hatchathon' },
+    { group: 'Projects', label: 'Transcript verification', hint: '↗', run: open('https://github.com/sameenchand/MSBON'), keywords: 'nursing fraud' },
+    { group: 'Projects', label: 'Stock Average Calculator — live', hint: '↗', run: open('https://stock-average-calculator-5mgs.onrender.com'), keywords: 'stocks finance' },
+
+    { group: 'Writing', label: 'Building the quality layer for MCP', hint: 'post', run: nav('blog-mcp-playground.html') },
+    { group: 'Writing', label: 'Detecting buggy code with ML',       hint: 'post', run: nav('blog-defect-detection.html'), keywords: 'codebert defect' },
+    { group: 'Writing', label: 'Quick revision on Git and GitHub',   hint: 'post', run: nav('blog-git-github.html') },
+
+    { group: 'Actions', label: 'Copy email address', hint: 'copy', keywords: 'contact mail', run: () => {
+        const address = emailHref.replace('mailto:', '');
+        navigator.clipboard?.writeText(address)
+            .then(() => showToast('Email copied'))
+            .catch(() => { window.location.href = emailHref; });
+    } },
+    { group: 'Actions', label: 'Toggle dark mode', hint: 'theme', keywords: 'light dark theme', run: toggleTheme },
+    { group: 'Actions', label: 'Reseed the hero simulation', hint: 'fig. 0', keywords: 'gbm random paths chart', run: () => {
+        const reseed = document.getElementById('sim-reseed');
+        if (!reseed) { window.location.href = 'index.html'; return; }
+        go('#top')();
+        reseed.click();
+    } },
+    { group: 'Actions', label: 'GitHub profile',   hint: '↗', run: open('https://github.com/sameenchand') },
+    { group: 'Actions', label: 'LinkedIn profile', hint: '↗', run: open('https://www.linkedin.com/in/sameenchand/') },
+];
+
+let filtered = commands;
+let selected = 0;
+let lastFocus = null;
+
+function renderPalette() {
+    const q = paletteInput.value.trim().toLowerCase();
+    filtered = commands.filter(c =>
+        !q || (c.label + ' ' + c.group + ' ' + (c.keywords || '')).toLowerCase().includes(q)
+    );
+    selected = Math.min(selected, Math.max(filtered.length - 1, 0));
+
+    if (!filtered.length) {
+        paletteList.innerHTML = '<li class="palette-empty">Nothing matches — try “mcp”, “email” or “dark”.</li>';
+        paletteInput.removeAttribute('aria-activedescendant');
+        return;
+    }
+
+    let html = '';
+    let group = '';
+    filtered.forEach((c, i) => {
+        if (c.group !== group) {
+            group = c.group;
+            html += `<li class="palette-group" role="presentation">${group}</li>`;
+        }
+        html += `<li class="palette-item" id="cmd-${i}" role="option" data-index="${i}" aria-selected="${i === selected}">${c.label}<small>${c.hint}</small></li>`;
+    });
+    paletteList.innerHTML = html;
+    paletteInput.setAttribute('aria-activedescendant', 'cmd-' + selected);
+    document.getElementById('cmd-' + selected)?.scrollIntoView({ block: 'nearest' });
+}
+
+function openPalette() {
+    lastFocus = document.activeElement;
+    palette.hidden = false;
+    paletteInput.value = '';
+    selected = 0;
+    renderPalette();
+    paletteInput.focus();
+    document.body.style.overflow = 'hidden';
+}
+
+function closePalette() {
+    palette.hidden = true;
+    document.body.style.overflow = '';
+    lastFocus?.focus?.();
+}
+
+function runSelected(index = selected) {
+    const cmd = filtered[index];
+    if (!cmd) return;
+    closePalette();
+    cmd.run();
+}
+
+openButton.addEventListener('click', openPalette);
+paletteInput.addEventListener('input', () => { selected = 0; renderPalette(); });
+
+paletteInput.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selected = (selected + 1) % filtered.length;
+        renderPalette();
+    } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selected = (selected - 1 + filtered.length) % filtered.length;
+        renderPalette();
+    } else if (e.key === 'Enter') {
+        e.preventDefault();
+        runSelected();
+    } else if (e.key === 'Tab') {
+        e.preventDefault(); // keep focus inside the dialog
+    }
+});
+
+paletteList.addEventListener('mousemove', e => {
+    const item = e.target.closest('.palette-item');
+    if (!item || +item.dataset.index === selected) return;
+    selected = +item.dataset.index;
+    renderPalette();
+});
+paletteList.addEventListener('click', e => {
+    const item = e.target.closest('.palette-item');
+    if (item) runSelected(+item.dataset.index);
+});
+palette.addEventListener('click', e => { if (e.target.hasAttribute('data-close')) closePalette(); });
+
+document.addEventListener('keydown', e => {
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        palette.hidden ? openPalette() : closePalette();
+    } else if (e.key === '/' && !typing && palette.hidden) {
+        e.preventDefault();
+        openPalette();
+    } else if (e.key === 'Escape' && !palette.hidden) {
+        closePalette();
+    }
+});
