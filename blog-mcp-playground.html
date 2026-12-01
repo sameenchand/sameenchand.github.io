@@ -4,335 +4,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Building the Quality Layer for MCP: MCP Playground &amp; mcpx — Sameen Chand</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* ── Blog article layout ─────────────────────────────── */
-        .blog-page {
-            padding-top: calc(var(--nav-h) + 48px);
-            padding-bottom: 80px;
-            min-height: 100vh;
-            background: var(--bg);
-        }
-
-        .blog-article {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* back link */
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            color: var(--accent);
-            font-size: 0.875rem;
-            font-weight: 500;
-            margin-bottom: 2.5rem;
-            transition: color 0.2s;
-        }
-        .back-link:hover { color: #93c5fd; }
-
-        /* header */
-        .article-header {
-            margin-bottom: 2.5rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .article-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .article-tag {
-            background: rgba(96, 165, 250, 0.1);
-            color: var(--accent);
-            border: 1px solid rgba(96, 165, 250, 0.2);
-            padding: 0.2rem 0.65rem;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-
-        .article-title {
-            font-size: clamp(1.75rem, 4vw, 2.5rem);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.2;
-            color: #f8fafc;
-            margin-bottom: 1rem;
-        }
-
-        .article-meta {
-            display: flex;
-            align-items: center;
-            gap: 1.25rem;
-            flex-wrap: wrap;
-            font-size: 0.85rem;
-            color: var(--text-dim);
-        }
-
-        .article-meta span { display: flex; align-items: center; gap: 0.35rem; }
-
-        .article-links {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-            margin-top: 1.5rem;
-        }
-
-        /* article body */
-        .article-body {
-            color: var(--text-muted);
-            font-size: 1rem;
-            line-height: 1.8;
-        }
-
-        .article-body p { margin-bottom: 1.25rem; }
-
-        .article-body strong { color: var(--text); font-weight: 600; }
-
-        .article-body h2 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #f1f5f9;
-            letter-spacing: -0.02em;
-            margin: 2.5rem 0 0.75rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .article-body h3 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #e2e8f0;
-            margin: 2rem 0 0.6rem;
-        }
-
-        .article-body ul, .article-body ol {
-            padding-left: 1.4rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .article-body li { margin-bottom: 0.4rem; }
-
-        .article-body a {
-            color: var(--accent);
-            text-decoration: underline;
-            text-decoration-color: rgba(96, 165, 250, 0.35);
-            transition: color 0.2s;
-        }
-        .article-body a:hover { color: #93c5fd; }
-
-        /* code */
-        .article-body code {
-            font-family: 'SFMono-Regular', Consolas, monospace;
-            background: rgba(96, 165, 250, 0.1);
-            color: var(--accent);
-            padding: 1px 6px;
-            border-radius: 4px;
-            font-size: 0.85em;
-        }
-
-        .article-body pre {
-            background: #0d1526;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.25rem 1.5rem;
-            overflow-x: auto;
-            margin: 1.25rem 0;
-        }
-
-        .article-body pre code {
-            background: none;
-            color: #e2e8f0;
-            padding: 0;
-            font-size: 0.85rem;
-            line-height: 1.65;
-        }
-
-        /* terminal / CLI output block */
-        .terminal {
-            background: #050c1a;
-            border: 1px solid rgba(96, 165, 250, 0.15);
-            border-radius: var(--radius);
-            padding: 1.25rem 1.5rem;
-            overflow-x: auto;
-            margin: 1.25rem 0;
-            font-family: 'SFMono-Regular', Consolas, monospace;
-            font-size: 0.82rem;
-            line-height: 1.7;
-            color: #94a3b8;
-        }
-
-        .terminal .cmd { color: #60a5fa; }
-        .terminal .comment { color: #475569; }
-        .terminal .ok { color: #34d399; }
-        .terminal .warn { color: #fbbf24; }
-        .terminal .err { color: #f87171; }
-        .terminal .dim { color: #475569; }
-
-        /* grade table */
-        .grade-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1.25rem 0;
-            font-size: 0.9rem;
-        }
-
-        .grade-table th {
-            text-align: left;
-            padding: 0.6rem 1rem;
-            background: var(--bg-raised);
-            color: var(--text-dim);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .grade-table td {
-            padding: 0.65rem 1rem;
-            border-bottom: 1px solid var(--border);
-            color: var(--text-muted);
-        }
-
-        .grade-table tr:last-child td { border-bottom: none; }
-
-        .grade-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
-
-        .grade-a { background: rgba(52, 211, 153, 0.15); color: #34d399; }
-        .grade-b { background: rgba(96, 165, 250, 0.15); color: #60a5fa; }
-        .grade-c { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
-        .grade-d { background: rgba(251, 146, 60, 0.15); color: #fb923c; }
-        .grade-f { background: rgba(248, 113, 113, 0.15); color: #f87171; }
-
-        /* callout */
-        .callout {
-            background: rgba(96, 165, 250, 0.07);
-            border-left: 3px solid var(--accent);
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-            padding: 1rem 1.25rem;
-            margin: 1.5rem 0;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        .callout strong { color: var(--accent); }
-
-        /* stat cards */
-        .stat-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.75rem;
-            margin: 1.25rem 0;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1rem 1.25rem;
-        }
-
-        .stat-card .stat-num {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--accent);
-            line-height: 1;
-            margin-bottom: 0.25rem;
-        }
-
-        .stat-card .stat-label {
-            font-size: 0.8rem;
-            color: var(--text-dim);
-        }
-
-        /* divider */
-        .article-divider {
-            border: none;
-            border-top: 1px solid var(--border);
-            margin: 2.5rem 0;
-        }
-
-        /* try it section */
-        .try-it-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.75rem;
-            margin: 1.25rem 0;
-        }
-
-        .try-it-link {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.75rem 1rem;
-            background: var(--bg-raised);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            color: var(--text-muted);
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .try-it-link i { color: var(--accent); font-size: 0.9rem; }
-        .try-it-link:hover { border-color: var(--border-hover); color: var(--text); }
-
-        @media (max-width: 520px) {
-            .stat-grid { grid-template-columns: 1fr 1fr; }
-            .try-it-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+    <meta name="description" content="How I built MCP Playground and mcpx: a browser playground, an in-browser sandbox and a schema linter that grades Model Context Protocol servers A to F.">
+    <link rel="canonical" href="https://sameenchand.com.np/blog-mcp-playground.html">
+    <meta property="og:title" content="Building the Quality Layer for MCP: MCP Playground &amp; mcpx — Sameen Chand">
+    <meta property="og:description" content="How I built MCP Playground and mcpx: a browser playground, an in-browser sandbox and a schema linter that grades Model Context Protocol servers A to F.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sameenchand.com.np/blog-mcp-playground.html">
+    <meta property="og:image" content="https://sameenchand.com.np/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#11100e" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d4361c'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
+    <script>
+        // Apply saved theme before paint to avoid a flash
+        try {
+            const t = localStorage.getItem('theme');
+            if (t) document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="index.html">Sameen Chand</a>
-            </div>
-            <div class="nav-menu" id="nav-menu">
-                <a href="index.html#about"      class="nav-link">About</a>
-                <a href="index.html#skills"     class="nav-link">Skills</a>
-                <a href="index.html#projects"   class="nav-link">Projects</a>
-                <a href="index.html#experience" class="nav-link">Experience</a>
-                <a href="index.html#leadership" class="nav-link">Leadership</a>
-                <a href="index.html#blog"       class="nav-link">Blog</a>
-                <a href="index.html#contact"    class="nav-link">Contact</a>
-            </div>
-            <div class="hamburger" id="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+    <a class="skip-link" href="#post">Skip to content</a>
+
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <a href="index.html" class="wordmark">Sameen Chand</a>
+            <nav class="masthead-nav" aria-label="Sections">
+                <a href="index.html#work">Work</a>
+                <a href="index.html#research">Research</a>
+                <a href="index.html#markets">Markets</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#writing" class="active">Writing</a>
+                <a href="index.html#about">About</a>
+            </nav>
+            <div class="masthead-tools">
+                <button class="kbd-btn" id="palette-open" type="button" aria-haspopup="dialog" aria-controls="palette">
+                    <span class="kbd-btn-label">Menu</span>
+                    <kbd class="kbd-hint"><span class="mod-key">⌘</span>K</kbd>
+                </button>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+                </button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <main class="blog-page">
-        <div class="blog-article">
+    <main id="post" class="post">
+        <div class="post-wrap">
 
-            <a href="index.html#blog" class="back-link">
-                <i class="fas fa-arrow-left"></i> Back to Blog
-            </a>
+            <a href="index.html#writing" class="back-link"><span aria-hidden="true">←</span> All writing</a>
 
-            <!-- Article Header -->
             <header class="article-header">
                 <div class="article-tags">
                     <span class="article-tag">MCP</span>
@@ -343,20 +70,14 @@
                 </div>
                 <h1 class="article-title">Building the Quality Layer for MCP: MCP Playground &amp; mcpx</h1>
                 <div class="article-meta">
-                    <span><i class="fas fa-user"></i> Sameen Chand</span>
-                    <span><i class="fas fa-calendar"></i> April 2026</span>
-                    <span><i class="fas fa-clock"></i> 8 min read</span>
+                    <span>Sameen Chand</span>
+                    <span>April 2026</span>
+                    <span>8 min read</span>
                 </div>
                 <div class="article-links">
-                    <a href="https://www.mcpplayground.tech/" target="_blank" class="btn btn-primary" style="font-size:0.8rem; padding: 8px 16px;">
-                        <i class="fas fa-external-link-alt"></i> Live Playground
-                    </a>
-                    <a href="https://github.com/sameenchand/mcp-playground" target="_blank" class="btn btn-ghost" style="font-size:0.8rem; padding: 8px 16px;">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://www.npmjs.com/package/@samsec/mcpx" target="_blank" class="btn btn-ghost" style="font-size:0.8rem; padding: 8px 16px;">
-                        <i class="fab fa-npm"></i> npm
-                    </a>
+                    <a href="https://www.mcpplayground.tech/" target="_blank" rel="noopener" class="btn btn-solid">Live Playground</a>
+                    <a href="https://github.com/sameenchand/mcp-playground" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
+                    <a href="https://www.npmjs.com/package/@samsec/mcpx" target="_blank" rel="noopener" class="btn btn-line">npm</a>
                 </div>
             </header>
 
@@ -392,7 +113,7 @@
 
                 <h2>MCP Playground — Test Any MCP Server in Your Browser</h2>
 
-                <p><a href="https://www.mcpplayground.tech/" target="_blank">MCP Playground</a> is a browser-based tool for discovering, connecting to, and testing MCP servers. No installation. No local setup. You paste a URL and you're in.</p>
+                <p><a href="https://www.mcpplayground.tech/" target="_blank" rel="noopener">MCP Playground</a> is a browser-based tool for discovering, connecting to, and testing MCP servers. No installation. No local setup. You paste a URL and you're in.</p>
 
                 <p>It supports all three MCP transports: <strong>Streamable HTTP</strong>, <strong>SSE</strong>, and <strong>WebSocket</strong>. It auto-generates forms from JSON Schema, executes tool calls, shows structured results, and logs every JSON-RPC message in a traffic inspector so you can debug protocol-level issues visually.</p>
 
@@ -400,7 +121,7 @@
 
                 <h3>The In-Browser Sandbox</h3>
 
-                <p>The sandbox runs any npm MCP server entirely in your browser using <a href="https://webcontainers.io/" target="_blank">WebContainers</a> — a WASM-based Node.js runtime that runs locally with no host network or filesystem access. Click a button, it installs the package, boots the process, and connects via stdio. Nothing leaves your tab.</p>
+                <p>The sandbox runs any npm MCP server entirely in your browser using <a href="https://webcontainers.io/" target="_blank" rel="noopener">WebContainers</a> — a WASM-based Node.js runtime that runs locally with no host network or filesystem access. Click a button, it installs the package, boots the process, and connects via stdio. Nothing leaves your tab.</p>
 
                 <p>This sounds straightforward. It wasn't.</p>
 
@@ -442,7 +163,7 @@
 
                 <h3>The Schema Linter</h3>
 
-                <p>The linter at <a href="https://mcpplayground.tech/lint" target="_blank">mcpplayground.tech/lint</a> runs 19 rules against any MCP server and grades it A–F:</p>
+                <p>The linter at <a href="https://mcpplayground.tech/lint" target="_blank" rel="noopener">mcpplayground.tech/lint</a> runs 19 rules against any MCP server and grades it A–F:</p>
 
                 <ul>
                     <li>Are tool descriptions present and meaningful (not just 5 words)?</li>
@@ -488,7 +209,7 @@
 
                 <h3>The Quality Dashboard — Real Data</h3>
 
-                <p>I built a registry-wide quality dashboard at <a href="https://mcpplayground.tech/quality" target="_blank">mcpplayground.tech/quality</a> that scans every live MCP server and grades them all. Here are the results from 641 servers scanned:</p>
+                <p>I built a registry-wide quality dashboard at <a href="https://mcpplayground.tech/quality" target="_blank" rel="noopener">mcpplayground.tech/quality</a> that scans every live MCP server and grades them all. Here are the results from 641 servers scanned:</p>
 
                 <div class="stat-grid">
                     <div class="stat-card">
@@ -521,15 +242,12 @@
 
                 <p>A browser linter is useful. But it doesn't belong in a CI pipeline.</p>
 
-                <p>I built <a href="https://www.npmjs.com/package/@samsec/mcpx" target="_blank">@samsec/mcpx</a> to bring the same linting engine to the terminal and CI systems. It's a thin wrapper over the MCP Playground public API — no backend to set up, no infrastructure to manage.</p>
+                <p>I built <a href="https://www.npmjs.com/package/@samsec/mcpx" target="_blank" rel="noopener">@samsec/mcpx</a> to bring the same linting engine to the terminal and CI systems. It's a thin wrapper over the MCP Playground public API — no backend to set up, no infrastructure to manage.</p>
 
-                <div class="terminal">
-<span class="comment"># No install needed</span>
-<span class="cmd">npx @samsec/mcpx lint https://your-server.com/mcp</span>
-                </div>
+                <pre class="term"><span class="comment"># No install needed</span>
+<span class="cmd">npx @samsec/mcpx lint https://your-server.com/mcp</span></pre>
 
-                <div class="terminal">
-MCP Playground — Schema Linter
+                <pre class="term">MCP Playground — Schema Linter
 ─────────────────────────────────────────
 Server : My MCP Server v1.0.0
 Tools  : 12 · Resources: 0 · Prompts: 0
@@ -542,8 +260,7 @@ Tokens : ~1,240 estimated
 <span class="warn">WARNINGS (3)
 ⚠ tool "refund"  — missing required fields declaration
 ⚠ tool "search"  — Property "q" has no description
-⚠ tool "search"  — Description is 420 chars — consider trimming</span>
-                </div>
+⚠ tool "search"  — Description is 420 chars — consider trimming</span></pre>
 
                 <h3>The Exit Code Design</h3>
 
@@ -559,16 +276,16 @@ Tokens : ~1,240 estimated
 
                 <h3>Enforcing Standards in CI</h3>
 
-                <pre><code><span style="color:#64748b"># Fail CI if grade drops below B</span>
+                <pre><code><span class="comment"># Fail CI if grade drops below B</span>
 mcpx lint https://your-server.com/mcp --min-grade B
 
-<span style="color:#64748b"># Fail CI if token footprint exceeds budget</span>
+<span class="comment"># Fail CI if token footprint exceeds budget</span>
 mcpx lint https://your-server.com/mcp --token-budget 5000
 
-<span style="color:#64748b"># Fail on any warnings, not just errors</span>
+<span class="comment"># Fail on any warnings, not just errors</span>
 mcpx lint https://your-server.com/mcp --fail-on warnings
 
-<span style="color:#64748b"># Machine-readable output</span>
+<span class="comment"># Machine-readable output</span>
 mcpx lint https://your-server.com/mcp --format json | jq '.grade'</code></pre>
 
                 <h3>Catching Regressions with mcpx diff</h3>
@@ -577,11 +294,9 @@ mcpx lint https://your-server.com/mcp --format json | jq '.grade'</code></pre>
 
                 <pre><code>mcpx diff --base https://prod.com/mcp --head https://staging.com/mcp</code></pre>
 
-                <div class="terminal">
-Grade  : A → B <span class="err">✖ dropped</span>
+                <pre class="term">Grade  : A → B <span class="err">✖ dropped</span>
 Score  : 95 → 82 (−13)
-Tokens : ~800 → ~1,240 (+55.0%)
-                </div>
+Tokens : ~800 → ~1,240 (+55.0%)</pre>
 
                 <p>If your staging server's token footprint ballooned or the grade dropped, the diff exits non-zero and blocks the merge. You can configure thresholds: <code>--score-drop 10</code> fails if score drops more than 10 points, <code>--token-threshold 20</code> fails if tokens increase more than 20%.</p>
 
@@ -600,16 +315,16 @@ Tokens : ~800 → ~1,240 (+55.0%)
 
                 <p>Everything the playground and mcpx do is available as a free, CORS-enabled REST API:</p>
 
-                <pre><code><span style="color:#64748b"># Health check</span>
+                <pre><code><span class="comment"># Health check</span>
 curl "https://mcpplayground.tech/api/v1/health?url=https://mcp.example.com/mcp"
 
-<span style="color:#64748b"># Full inspection</span>
+<span class="comment"># Full inspection</span>
 curl "https://mcpplayground.tech/api/v1/inspect?url=https://mcp.example.com/mcp"
 
-<span style="color:#64748b"># Schema lint</span>
+<span class="comment"># Schema lint</span>
 curl "https://mcpplayground.tech/api/v1/lint?url=https://mcp.example.com/mcp"
 
-<span style="color:#64748b"># Registry search</span>
+<span class="comment"># Registry search</span>
 curl "https://mcpplayground.tech/api/v1/registry/servers?q=filesystem&amp;limit=5"</code></pre>
 
                 <p>Rate limited per IP. No API key required. Use it in your own pipelines.</p>
@@ -644,42 +359,46 @@ curl "https://mcpplayground.tech/api/v1/registry/servers?q=filesystem&amp;limit=
                 <h2>Try It</h2>
 
                 <div class="try-it-grid">
-                    <a href="https://www.mcpplayground.tech/" target="_blank" class="try-it-link">
-                        <i class="fas fa-play"></i> Playground
-                    </a>
-                    <a href="https://mcpplayground.tech/lint" target="_blank" class="try-it-link">
-                        <i class="fas fa-check-circle"></i> Lint your server
-                    </a>
-                    <a href="https://mcpplayground.tech/quality" target="_blank" class="try-it-link">
-                        <i class="fas fa-chart-bar"></i> Quality Dashboard
-                    </a>
-                    <a href="https://mcpplayground.tech/docs" target="_blank" class="try-it-link">
-                        <i class="fas fa-book"></i> Docs
-                    </a>
-                    <a href="https://github.com/sameenchand/mcp-playground" target="_blank" class="try-it-link">
-                        <i class="fab fa-github"></i> GitHub (Playground)
-                    </a>
-                    <a href="https://github.com/sameenchand/mcpx" target="_blank" class="try-it-link">
-                        <i class="fab fa-github"></i> GitHub (mcpx)
-                    </a>
+                    <a href="https://www.mcpplayground.tech/" target="_blank" rel="noopener" class="try-it-link">Playground</a>
+                    <a href="https://mcpplayground.tech/lint" target="_blank" rel="noopener" class="try-it-link">Lint your server</a>
+                    <a href="https://mcpplayground.tech/quality" target="_blank" rel="noopener" class="try-it-link">Quality Dashboard</a>
+                    <a href="https://mcpplayground.tech/docs" target="_blank" rel="noopener" class="try-it-link">Docs</a>
+                    <a href="https://github.com/sameenchand/mcp-playground" target="_blank" rel="noopener" class="try-it-link">GitHub (Playground)</a>
+                    <a href="https://github.com/sameenchand/mcpx" target="_blank" rel="noopener" class="try-it-link">GitHub (mcpx)</a>
                 </div>
 
-                <p style="margin-top: 1.5rem;">Everything is open source. If you're building an MCP server, run the linter on it. Curious what grade yours gets.</p>
+                <p>Everything is open source. If you're building an MCP server, run the linter on it. Curious what grade yours gets.</p>
 
-                <p><em>Questions or feedback? <a href="mailto:01sameen0101@gmail.com">Reach me by email</a> or find me on <a href="https://www.linkedin.com/in/sameenchand/" target="_blank">LinkedIn</a>.</em></p>
+                <p><em>Questions or feedback? <a href="mailto:01sameen0101@gmail.com">Reach me by email</a> or find me on <a href="https://www.linkedin.com/in/sameenchand/" target="_blank" rel="noopener">LinkedIn</a>.</em></p>
 
             </article>
 
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Sameen Chand. All rights reserved.</p>
+    <footer class="post-foot">
+        <div class="wrap post-foot-inner">
+            <span>© <span id="year">2026</span> Sameen Chand</span>
+            <span class="post-foot-links">
+                <a href="index.html">Home</a>
+                <a href="mailto:sameen.chand@usm.edu" id="email-link">Email</a>
+                <a href="https://github.com/sameenchand" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/sameenchand/" target="_blank" rel="noopener">LinkedIn</a>
+            </span>
         </div>
     </footer>
 
-    <script src="script.js" defer></script>
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
+        <div class="palette-backdrop" data-close></div>
+        <div class="palette-panel">
+            <input class="palette-input" id="palette-input" type="text" placeholder="Jump to a section, project or action…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+            <ul class="palette-list" id="palette-list" role="listbox"></ul>
+            <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="main.js" defer></script>
 </body>
 </html>
