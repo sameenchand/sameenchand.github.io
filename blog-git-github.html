@@ -4,187 +4,97 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quick Revision on Git and GitHub - Sameen Chand</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        .blog-page {
-            padding-top: 100px;
-            min-height: 100vh;
-            background: #0f172a;
-        }
-        .blog-container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 2rem;
-            background: #1e293b;
-            border-radius: 16px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-            margin-bottom: 2rem;
-            border: 1px solid #334155;
-        }
-        .blog-header {
-            text-align: center;
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 2px solid #60a5fa;
-        }
-        .blog-title {
-            font-size: 2.5rem;
-            color: #f1f5f9;
-            margin-bottom: 1rem;
-        }
-        .blog-meta {
-            color: #cbd5e1;
-            font-size: 1.1rem;
-        }
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: #60a5fa;
-            text-decoration: none;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            transition: color 0.3s ease;
-        }
-        .back-link:hover {
-            color: #93c5fd;
-        }
-        .blog-content h3 {
-            color: #f1f5f9;
-            margin: 2rem 0 1rem 0;
-            font-size: 1.5rem;
-            border-bottom: 2px solid #60a5fa;
-            padding-bottom: 0.5rem;
-        }
-        .blog-content h4 {
-            color: #e2e8f0;
-            margin: 1.5rem 0 0.75rem 0;
-            font-size: 1.25rem;
-            background: #1e40af;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            border-left: 4px solid #60a5fa;
-        }
-        .blog-content h5 {
-            color: #cbd5e1;
-            margin: 1.25rem 0 0.5rem 0;
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-        .blog-content p {
-            color: #cbd5e1;
-            line-height: 1.7;
-            margin-bottom: 1rem;
-        }
-        .blog-content code {
-            background: #0f172a;
-            color: #34d399;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9rem;
-            display: block;
-            margin: 0.75rem 0;
-            white-space: pre-wrap;
-            border: 1px solid #334155;
-            border-left: 4px solid #60a5fa;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-        }
-        .blog-content ul {
-            margin: 1rem 0;
-            padding-left: 2rem;
-        }
-        .blog-content li {
-            color: #cbd5e1;
-            line-height: 1.6;
-            margin-bottom: 0.5rem;
-        }
-        .command-section {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin: 1.5rem 0;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-        }
-        .command-section h4 {
-            margin-top: 0;
-            background: none;
-            padding: 0;
-            border: none;
-            color: #60a5fa;
-        }
-        .blog-content ul {
-            margin: 1rem 0;
-            padding-left: 2rem;
-        }
-        .blog-content li {
-            color: #64748b;
-            line-height: 1.6;
-            margin-bottom: 0.5rem;
-        }
-    </style>
+    <meta name="description" content="A quick revision sheet of the Git and GitHub commands I reach for most, grouped by task.">
+    <link rel="canonical" href="https://sameenchand.com.np/blog-git-github.html">
+    <meta property="og:title" content="Quick Revision on Git and GitHub - Sameen Chand">
+    <meta property="og:description" content="A quick revision sheet of the Git and GitHub commands I reach for most, grouped by task.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sameenchand.com.np/blog-git-github.html">
+    <meta property="og:image" content="https://sameenchand.com.np/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232447ff'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
+    <script>
+        // Apply saved theme before paint to avoid a flash
+        try {
+            const t = localStorage.getItem('theme');
+            if (t) document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="index.html">Sameen Chand</a>
-            </div>
-            <div class="nav-menu" id="nav-menu">
-                <a href="index.html#home" class="nav-link">Home</a>
-                <a href="index.html#about" class="nav-link">About</a>
-                <a href="index.html#projects" class="nav-link">Projects</a>
-                <a href="index.html#blog" class="nav-link">Blog</a>
-                <a href="index.html#skills" class="nav-link">Skills</a>
-                <a href="index.html#experience" class="nav-link">Experience</a>
-                <a href="index.html#contact" class="nav-link">Contact</a>
-            </div>
-            <div class="hamburger" id="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+
+    <a class="skip-link" href="#post">Skip to content</a>
+
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <a href="index.html" class="wordmark">Sameen Chand</a>
+            <nav class="masthead-nav" aria-label="Sections">
+                <a href="index.html#work">Work</a>
+                <a href="index.html#research">Research</a>
+                <a href="index.html#markets">Markets</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#writing" class="active">Writing</a>
+                <a href="index.html#about">About</a>
+            </nav>
+            <div class="masthead-tools">
+                <button class="kbd-btn" id="palette-open" type="button" aria-haspopup="dialog" aria-controls="palette">
+                    <span class="kbd-btn-label">Menu</span>
+                    <kbd class="kbd-hint"><span class="mod-key">⌘</span>K</kbd>
+                </button>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+                </button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <div class="blog-page">
-        <div class="container">
-            <a href="index.html#blog" class="back-link">
-                <i class="fas fa-arrow-left"></i>
-                Back to Blog
-            </a>
-            
-            <div class="blog-container">
-                <div class="blog-header">
-                    <h1 class="blog-title">Quick Revision on Git and GitHub Commands</h1>
+    <main id="post" class="post">
+        <div class="post-wrap">
+
+            <a href="index.html#writing" class="back-link"><span aria-hidden="true">←</span> All writing</a>
+
+            <header class="article-header">
+                <div class="article-tags">
+                    <span class="article-tag">Git</span>
+                    <span class="article-tag">GitHub</span>
+                    <span class="article-tag">Notes</span>
                 </div>
-                
-                <div class="blog-content">
+                <h1 class="article-title">Quick Revision on Git and GitHub Commands</h1>
+                <div class="article-meta">
+                    <span>Sameen Chand</span>
+                    <span>Reference notes</span>
+                </div>
+            </header>
+
+            <article class="article-body">
+
                     <p><strong>A comprehensive guide for developers and students learning version control</strong></p>
                     
-                    <blockquote style="background: #1e40af; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #60a5fa; margin: 2rem 0; font-style: italic;">
+                    <blockquote>
                         "Version control is the foundation of modern software development. Whether you're working on a personal project or collaborating in a large team, understanding Git and GitHub helps you track, manage, and share your code effectively."
                     </blockquote>
                     
-                    <h3>🔹 Introduction</h3>
+                    <h3>Introduction</h3>
                     <p>This quick revision guide covers the most essential Git and GitHub commands every developer should know.</p>
                     <p>I originally compiled these commands for my own use while learning version control — written in simple, natural language to ensure clarity. Over time, they've become my go-to reference whenever I need a quick refresher.</p>
-                    <p><strong>Let's dive in 👇</strong></p>
                     
-                    <h3>⚙️ Git Basics</h3>
+                    <h3>Git Basics</h3>
                     
                     <div class="command-section">
-                        <h4>✅ Check Git Version</h4>
+                        <h4>Check Git Version</h4>
                         <p>Make sure Git is installed and check its version:</p>
                         <code>git --version</code>
                     </div>
                     
                     <div class="command-section">
-                        <h4>🧩 Configure Git</h4>
+                        <h4>Configure Git</h4>
                         <p>Set up your username and email (these appear in your commits):</p>
                         <code>git config --global user.name "Your Name"</code>
                         <code>git config --global user.email "your@email.com"</code>
@@ -192,49 +102,49 @@
                         <code>git config --list</code>
                     </div>
 
-                    <h3>📁 Local Repository Management</h3>
+                    <h3>Local Repository Management</h3>
                     
                     <div class="command-section">
-                        <h4>🏗️ Initialize a Repository</h4>
+                        <h4>Initialize a Repository</h4>
                         <p>Create a new Git repository in your project folder:</p>
                         <code>git init</code>
                     </div>
                     
                     <div class="command-section">
-                        <h4>🔍 Check Repository Status</h4>
+                        <h4>Check Repository Status</h4>
                         <p>View changes, staged files, and untracked files:</p>
                         <code>git status</code>
                     </div>
                     
                     <div class="command-section">
-                        <h4>➕ Add Files</h4>
+                        <h4>Add Files</h4>
                         <p>Add specific files or all files to the staging area:</p>
                         <code>git add filename</code>
                         <code>git add .</code>
                     </div>
                     
                     <div class="command-section">
-                        <h4>💾 Commit Changes</h4>
+                        <h4>Commit Changes</h4>
                         <p>Save staged changes with a descriptive message:</p>
                         <code>git commit -m "Your message here"</code>
                     </div>
                     
                     <div class="command-section">
-                        <h4>🌿 Branch Information</h4>
+                        <h4>Branch Information</h4>
                         <p>View all branches or see which branch you're on:</p>
                         <code>git branch</code>
                     </div>
                     
                     <div class="command-section">
-                        <h4>📜 View Commit History</h4>
+                        <h4>View Commit History</h4>
                         <p>List all commits:</p>
                         <code>git log</code>
                     </div>
                     
-                    <h3>🧮 Working with File Versions</h3>
+                    <h3>Working with File Versions</h3>
                     
                     <div class="command-section">
-                        <h4>🧐 Compare Changes</h4>
+                        <h4>Compare Changes</h4>
                         <p>Compare modified files before committing:</p>
                         <code>git diff</code>
                         <p>Compare staged files:</p>
@@ -242,28 +152,28 @@
                     </div>
                     
                     <div class="command-section">
-                        <h4>🕓 View Previous File Versions</h4>
+                        <h4>View Previous File Versions</h4>
                         <p>See the content of a file in a previous commit:</p>
                         <code>git show commit-id:filename</code>
                     </div>
                     
                     <div class="command-section">
-                        <h4>🔁 Switch Between Versions</h4>
+                        <h4>Switch Between Versions</h4>
                         <p>Checkout an older version and return to current:</p>
                         <code>git checkout commit-id -- filename</code>
                         <code>git checkout branch-name -- filename</code>
                     </div>
                     
-                    <h3>🔧 Undoing Changes</h3>
+                    <h3>Undoing Changes</h3>
                     
                     <div class="command-section">
-                        <h4>🧹 Restore Unstaged Changes</h4>
+                        <h4>Restore Unstaged Changes</h4>
                         <p>Undo changes before staging:</p>
                         <code>git restore filename</code>
                     </div>
                     
                     <div class="command-section">
-                        <h4>🧱 Restore Staged Changes</h4>
+                        <h4>Restore Staged Changes</h4>
                         <p>Undo files added with git add:</p>
                         <code>git restore --staged filename</code>
                     </div>
@@ -276,7 +186,7 @@
                     </div>
                     
                     <div class="command-section">
-                        <h4>💾 Stash Temporary Changes</h4>
+                        <h4>Stash Temporary Changes</h4>
                         <p>Save changes temporarily without committing:</p>
                         <code>git stash                    # Save current changes</code>
                         <code>git stash push -m "message"  # Save with message</code>
@@ -288,7 +198,7 @@
                         <code>git stash drop              # Delete latest stash</code>
                     </div>
 
-                    <h3>🕰️ Git Logs & History</h3>
+                    <h3>Git Logs & History</h3>
                     
                     <div class="command-section">
                         <h4>View your project's commit history in different formats:</h4>
@@ -299,30 +209,30 @@
                     </div>
                     
                     <div class="command-section">
-                        <h4>🔎 Search Within Logs</h4>
+                        <h4>Search Within Logs</h4>
                         <p>Find specific commits:</p>
                         <code>git log -S function_name</code>
                         <code>git log --grep="keyword"</code>
                     </div>
                     
                     <div class="command-section">
-                        <h4>🗓️ Filter by Time or Author</h4>
+                        <h4>Filter by Time or Author</h4>
                         <code>git log --since="2024-01-01"</code>
                         <code>git log --author="Sameen"</code>
                         <code>git log --no-merges</code>
                     </div>
 
-                    <h3>☁️ Remote Repository Management (GitHub)</h3>
+                    <h3>Remote Repository Management (GitHub)</h3>
                     
                     <div class="command-section">
-                        <h4>🌐 Link Local Repo to Remote</h4>
+                        <h4>Link Local Repo to Remote</h4>
                         <code>git remote add origin remote_URL</code>
                         <code>git branch -M main</code>
                         <code>git push -u origin main</code>
                     </div>
                     
                     <div class="command-section">
-                        <h4>🚀 Push & Pull</h4>
+                        <h4>Push & Pull</h4>
                         <p>Push your commits:</p>
                         <code>git push</code>
                         <p>Pull updates from the remote repo:</p>
@@ -330,15 +240,15 @@
                     </div>
                     
                     <div class="command-section">
-                        <h4>📦 Clone a Repository</h4>
+                        <h4>Clone a Repository</h4>
                         <code>git clone repo_URL</code>
                         <p><em>This downloads the repo and full commit history to your local machine.</em></p>
                     </div>
 
-                    <h3>🌿 Branching & Merging</h3>
+                    <h3>Branching & Merging</h3>
                     
                     <div class="command-section">
-                        <h4>🔧 Branch Management</h4>
+                        <h4>Branch Management</h4>
                         <p>Create and switch to a new branch (modern way):</p>
                         <code>git switch -c new-branch</code>
                         <p>Or the traditional way:</p>
@@ -350,13 +260,13 @@
                     </div>
                     
                     <div class="command-section">
-                        <h4>🔄 Merge Branches</h4>
+                        <h4>Merge Branches</h4>
                         <code>git checkout main</code>
                         <code>git merge feature-branch</code>
                     </div>
                     
                     <div class="command-section">
-                        <h4>🔄 Rebase (Alternative to Merge)</h4>
+                        <h4>Rebase (Alternative to Merge)</h4>
                         <p>Rebase replays commits on top of another branch (creates linear history):</p>
                         <code>git checkout feature-branch</code>
                         <code>git rebase main</code>
@@ -366,12 +276,12 @@
                     </div>
                     
                     <div class="command-section">
-                        <h4>⚠️ Handling Merge Conflicts</h4>
+                        <h4>Handling Merge Conflicts</h4>
                         <p><em>If the same file is edited differently in two branches, Git will flag a merge conflict. You'll need to manually resolve it, save, and commit again.</em></p>
                     </div>
                     
                     <div class="command-section">
-                        <h4>🍒 Cherry-Pick Commits</h4>
+                        <h4>Cherry-Pick Commits</h4>
                         <p>Apply specific commits from one branch to another:</p>
                         <code>git cherry-pick commit-hash</code>
                         <p>Cherry-pick multiple commits:</p>
@@ -381,10 +291,10 @@
                         <p><em>Useful for applying hotfixes or specific features to different branches.</em></p>
                     </div>
 
-                    <h3>🧭 GitHub Workflow</h3>
+                    <h3>GitHub Workflow</h3>
                     
                     <div class="command-section">
-                        <h4>🍴 Forking and Pull Requests</h4>
+                        <h4>Forking and Pull Requests</h4>
                         <p><strong>On GitHub:</strong></p>
                         <ul>
                             <li>Click <strong>Fork</strong> to create your own copy of a repo.</li>
@@ -395,10 +305,10 @@
                         <p><em>This is the core of open-source collaboration.</em></p>
                     </div>
                     
-                    <h3>🧹 Git Utilities</h3>
+                    <h3>Git Utilities</h3>
                     
                     <div class="command-section">
-                        <h4>🪄 .gitignore</h4>
+                        <h4>.gitignore</h4>
                         <p>Exclude files or folders from version control:</p>
                         <code># Example .gitignore
 node_modules/
@@ -407,13 +317,13 @@ __pycache__/</code>
                     </div>
                     
                     <div class="command-section">
-                        <h4>🧽 Clean Untracked Files</h4>
+                        <h4>Clean Untracked Files</h4>
                         <code>git clean -n   # Preview</code>
                         <code>git clean -f   # Delete untracked files</code>
                     </div>
                     
                     <div class="command-section">
-                        <h4>🏷️ Tags (Versioning)</h4>
+                        <h4>Tags (Versioning)</h4>
                         <p>Create and manage version tags:</p>
                         <code>git tag -a v1.0 -m "Initial release"</code>
                         <code>git push origin --tags</code>
@@ -421,11 +331,34 @@ __pycache__/</code>
                         <code>git tag -d tag_name</code>
                         <code>git push origin --delete tag_name</code>
                     </div>
-                </div>
-            </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer class="post-foot">
+        <div class="wrap post-foot-inner">
+            <span>© <span id="year">2026</span> Sameen Chand</span>
+            <span class="post-foot-links">
+                <a href="index.html">Home</a>
+                <a href="mailto:sameen.chand@usm.edu" id="email-link">Email</a>
+                <a href="https://github.com/sameenchand" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/sameenchand/" target="_blank" rel="noopener">LinkedIn</a>
+            </span>
+        </div>
+    </footer>
+
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
+        <div class="palette-backdrop" data-close></div>
+        <div class="palette-panel">
+            <input class="palette-input" id="palette-input" type="text" placeholder="Jump to a section, project or action…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+            <ul class="palette-list" id="palette-list" role="listbox"></ul>
+            <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="main.js" defer></script>
 </body>
 </html>

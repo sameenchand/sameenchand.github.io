@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detecting Buggy Code with ML — Sameen Chand</title>
+    <meta name="description" content="Comparing TF-IDF, XGBoost and fine-tuned CodeBERT for finding buggy C/C++ functions on CodeXGLUE, and what SHAP says the models learned.">
+    <link rel="canonical" href="https://sameenchand.com.np/blog-defect-detection.html">
+    <meta property="og:title" content="Detecting Buggy Code with ML — Sameen Chand">
+    <meta property="og:description" content="Comparing TF-IDF, XGBoost and fine-tuned CodeBERT for finding buggy C/C++ functions on CodeXGLUE, and what SHAP says the models learned.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sameenchand.com.np/blog-defect-detection.html">
+    <meta property="og:image" content="https://sameenchand.com.np/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232447ff'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
+    <script>
+        // Apply saved theme before paint to avoid a flash
+        try {
+            const t = localStorage.getItem('theme');
+            if (t) document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+</head>
+<body>
+
+    <a class="skip-link" href="#post">Skip to content</a>
+
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <a href="index.html" class="wordmark">Sameen Chand</a>
+            <nav class="masthead-nav" aria-label="Sections">
+                <a href="index.html#work">Work</a>
+                <a href="index.html#research">Research</a>
+                <a href="index.html#markets">Markets</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#writing" class="active">Writing</a>
+                <a href="index.html#about">About</a>
+            </nav>
+            <div class="masthead-tools">
+                <button class="kbd-btn" id="palette-open" type="button" aria-haspopup="dialog" aria-controls="palette">
+                    <span class="kbd-btn-label">Menu</span>
+                    <kbd class="kbd-hint"><span class="mod-key">⌘</span>K</kbd>
+                </button>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="post" class="post">
+        <div class="post-wrap">
+
+            <a href="index.html#writing" class="back-link"><span aria-hidden="true">←</span> All writing</a>
+
+            <header class="article-header">
+                <div class="article-tags">
+                    <span class="article-tag green">Machine Learning</span>
+                    <span class="article-tag">NLP</span>
+                    <span class="article-tag">Research</span>
+                    <span class="article-tag">Python</span>
+                    <span class="article-tag">CodeBERT</span>
+                </div>
+                <h1 class="article-title">Detecting Buggy Code with Machine Learning: What I Learned Building a Real Defect Detection System</h1>
+                <div class="article-meta">
+                    <span>Sameen Chand &amp; Rabindra Giri</span>
+                    <span>May 2026</span>
+                    <span>ML Final Project · USM</span>
+                    <span>10 min read</span>
+                </div>
+                <div class="article-links">
+                    <a href="https://github.com/sameenchand" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
+                    <a href="papers/defect-detection.pdf" target="_blank" rel="noopener" class="btn btn-line">Paper (PDF)</a>
+                </div>
+            </header>
+
+            <article class="article-body">
+
+                <p>Software bugs cost the industry an estimated $2 trillion a year. Every shipped defect is a potential security vulnerability, a failed deployment, or a frustrated user. For my Machine Learning final project, I wanted to tackle this from first principles: can we train a model to look at raw C/C++ source code and predict whether it contains a defect — before it ever runs?</p>
+
+                <p>The short answer is yes, but it's harder than it sounds. Here's what I built, what worked, and what didn't.</p>
+
+                <hr class="article-divider">
+
+                <h2>The Problem</h2>
+
+                <p>Automated defect detection is a binary classification task. Given a function written in C or C++, label it <code>1</code> (defective) or <code>0</code> (clean). The challenge is that "defectiveness" isn't a surface-level pattern — it's a semantic property of logic, memory management, and control flow. A function can look perfectly readable and still have an off-by-one error buried in a loop condition.</p>
+
+                <hr class="article-divider">
+
+                <h2>The Dataset</h2>
+
+                <p>I used the <strong>CodeXGLUE Defect Detection benchmark</strong> — 27,318 real-world C/C++ functions extracted from the FFmpeg and QEMU open-source projects, labeled using the project's CVE (security vulnerability) history.</p>
+
+                <table class="data-table">
+                    <thead><tr><th>Split</th><th>Functions</th></tr></thead>
+                    <tbody>
+                        <tr><td>Train</td><td>21,854</td></tr>
+                        <tr><td>Validation</td><td>2,732</td></tr>
+                        <tr><td>Test</td><td>2,732</td></tr>
+                        <tr><td><strong>Total</strong></td><td><strong>27,318</strong></td></tr>
+                    </tbody>
+                </table>
+
+                <p>The class balance was 54% defective / 46% clean — close enough that I didn't need class weighting. This is a real-world dataset, not a toy benchmark. The defects span buffer overflows, null pointer dereferences, resource leaks, and integer errors.</p>
+
+                <div class="figure-block">
+                    <img src="assets/blog/defect-detection/fig_1_cell4.png" alt="Distribution of Function Lengths in Whitespace Tokens" loading="lazy">
+                    <p class="figure-caption">Figure 1 — Distribution of function lengths (whitespace tokens). Most functions are short (20–100 tokens), but the tail extends to 1000+. This heavily right-skewed distribution informed our tokenization and truncation strategy.</p>
+                </div>
+
+                <hr class="article-divider">
+
+                <h2>Three Approaches, Increasing Complexity</h2>
+
+                <p>I structured the project as a progressive comparison: start simple, add complexity, see what each step buys you.</p>
+
+                <div class="model-heading">
+                    <h3>Baseline 1: TF-IDF + Logistic Regression</h3>
+                    <span class="accuracy-badge acc-mid">Accuracy: 0.607</span>
+                </div>
+
+                <p>The simplest possible approach: treat source code like a bag of words. I tokenized each function using unigram and bigram features (top 20,000 by TF-IDF weight), then trained an L2-regularized logistic regression classifier.</p>
+
+                <p>Surprisingly competitive for how little it knows about code structure. TF-IDF picks up surface-level patterns — functions that frequently use <code>malloc</code>, <code>free</code>, or pointer arithmetic lean defective. But it has no understanding of order, scope, or control flow. It's essentially a vocabulary fingerprint.</p>
+
+                <div class="figure-block">
+                    <img src="assets/blog/defect-detection/fig_2_cell8.png" alt="Baseline 1: TF-IDF + Logistic Regression Confusion Matrix" loading="lazy">
+                    <p class="figure-caption">Figure 2 — Confusion matrix for Baseline 1 (TF-IDF + Logistic Regression). TP=638, FP=456, FN=617, TN=1021. The model struggles with recall — missing 617 of 1255 actual defects (49%).</p>
+                </div>
+
+                <div class="model-heading">
+                    <h3>Baseline 2: Code Metrics + XGBoost</h3>
+                    <span class="accuracy-badge acc-low">Accuracy: 0.557</span>
+                </div>
+
+                <p>Instead of raw text, I hand-engineered structural features: lines of code, number of loops (<code>for</code>, <code>while</code>), conditionals, pointer dereference counts, and function call counts. I fed these into an XGBoost gradient boosted tree.</p>
+
+                <p>This was the <strong>worst performer</strong> — which was surprising. My hypothesis going in was that structural metrics would capture meaningful signal. What I learned: the features I extracted were too coarse. A function being "long" doesn't make it defective. The bugs lived in the semantics, not the structure. Better features (cyclomatic complexity, data flow depth, call graph position) might have helped here.</p>
+
+                <div class="figure-block">
+                    <img src="assets/blog/defect-detection/fig_3_cell11.png" alt="Baseline 2: Code Metrics + XGBoost Confusion Matrix" loading="lazy">
+                    <p class="figure-caption">Figure 3 — Confusion matrix for Baseline 2 (Code Metrics + XGBoost). TP=419, FP=374, FN=836, TN=1103. Worst recall of all three models — misses 66% of actual defects.</p>
+                </div>
+
+                <div class="model-heading">
+                    <h3>Main Model: Fine-Tuned CodeBERT</h3>
+                    <span class="accuracy-badge acc-high">Accuracy: 0.651</span>
+                </div>
+
+                <p><code>microsoft/codebert-base</code> is a transformer pre-trained on both natural language and source code (Python, Java, JavaScript, PHP, Ruby, Go, C). It understands that <code>-&gt;</code> is a pointer dereference, that <code>if</code> introduces a branch, and that identifiers have semantic relationships.</p>
+
+                <p>I fine-tuned it on the training split for 5 epochs using AdamW with mixed precision (fp16) on a GPU runtime. A classification head was added on top of the <code>[CLS]</code> token representation.</p>
+
+                <p>This was the best result — confirming the hypothesis: <strong>semantic pre-training on programming languages meaningfully outperforms lexical and structural approaches.</strong></p>
+
+                <div class="figure-block">
+                    <img src="assets/blog/defect-detection/fig_4_cell17.png" alt="CodeBERT Fine-Tuned Confusion Matrix" loading="lazy">
+                    <p class="figure-caption">Figure 4 — Confusion matrix for CodeBERT Fine-Tuned. TP=591, FP=290, FN=664, TN=1187. Best precision (0.671) and accuracy, but still misses 53% of defects — the recall problem persists.</p>
+                </div>
+
+                <hr class="article-divider">
+
+                <h2>Results Summary</h2>
+
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Accuracy</th>
+                            <th>Defect Recall</th>
+                            <th>Defect Precision</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>TF-IDF + Logistic Regression</td>
+                            <td>0.607</td>
+                            <td>0.508</td>
+                            <td>0.583</td>
+                        </tr>
+                        <tr>
+                            <td>Code Metrics + XGBoost</td>
+                            <td class="worst-val">0.557</td>
+                            <td class="worst-val">0.334</td>
+                            <td>0.528</td>
+                        </tr>
+                        <tr class="best">
+                            <td>CodeBERT Fine-Tuned</td>
+                            <td class="best-val">0.651</td>
+                            <td>0.471</td>
+                            <td class="best-val">0.671</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <hr class="article-divider">
+
+                <h2>The Critical Limitation: Recall</h2>
+
+                <p>Accuracy alone is a misleading metric for defect detection. What actually matters is: when there's a real defect, does the model catch it?</p>
+
+                <p>CodeBERT's defect recall was only <strong>0.47</strong> — it missed more than half of actual defects.</p>
+
+                <div class="callout warning">
+                    <strong>Production reality:</strong> In a security tool, a 53% false negative rate is potentially worse than no tool at all. If you're scanning a codebase for vulnerabilities and your tool silently skips the majority of them, it creates a false sense of security. This is the gap between "best on this benchmark" and "ready for production."
+                </div>
+
+                <hr class="article-divider">
+
+                <h2>Explainability: What Is the Model Actually Looking At?</h2>
+
+                <p>After training, I used <strong>SHAP</strong> (SHapley Additive exPlanations) to probe which tokens most influenced the model's predictions. I generated explanations for both vulnerable and clean function samples.</p>
+
+                <div class="figure-row">
+                    <div class="figure-block">
+                        <img src="assets/blog/defect-detection/fig_5_cell25.png" alt="SHAP values for vulnerable functions" loading="lazy">
+                        <p class="figure-caption">Figure 5 — SHAP for vulnerable functions. Tokens like <code>user</code>, <code>buffer</code>, and increment patterns push toward defect prediction.</p>
+                    </div>
+                    <div class="figure-block">
+                        <img src="assets/blog/defect-detection/fig_6_cell27.png" alt="SHAP values for safe functions" loading="lazy">
+                        <p class="figure-caption">Figure 6 — SHAP for safe functions. Include patterns and standard string operations push toward clean prediction.</p>
+                    </div>
+                </div>
+
+                <p>The results were instructive — and humbling. On vulnerable functions, the model weighted <code>buffer</code>, <code>char</code>, <code>strcpy</code>, and <code>len</code> heavily. On safe functions, <code>return</code>, <code>NULL</code>, and bound-checking patterns dominated.</p>
+
+                <div class="callout">
+                    <strong>The key insight:</strong> The model is doing sophisticated pattern matching. It is not doing program analysis. It has learned that certain identifiers appear more often in vulnerable code, not <em>why</em> they cause vulnerabilities. This explains the false positive rate on safe code that uses similar vocabulary for legitimate purposes.
+                </div>
+
+                <hr class="article-divider">
+
+                <h2>Key Takeaways</h2>
+
+                <h3>What worked</h3>
+                <ul>
+                    <li>Pre-trained code models (CodeBERT) substantially outperform from-scratch baselines on semantic tasks</li>
+                    <li>The dataset is large enough that fine-tuning converges reliably within 5 epochs</li>
+                    <li>SHAP gives meaningful post-hoc explanations even for transformer models</li>
+                </ul>
+
+                <h3>What didn't</h3>
+                <ul>
+                    <li>Hand-crafted structural metrics underperformed because the feature set was too shallow</li>
+                    <li>High accuracy masked poor defect recall — always report both metrics for safety-critical tasks</li>
+                    <li>SHAP revealed the model relies on vocabulary patterns, not program semantics</li>
+                </ul>
+
+                <h3>What I'd do next</h3>
+                <ul>
+                    <li><strong>Graph-based code representations</strong> (Abstract Syntax Trees, Program Dependency Graphs) to give the model actual structural knowledge</li>
+                    <li><strong>Defect-type-specific fine-tuning</strong> — buffer overflows and null dereferences are different problems that likely need different models</li>
+                    <li><strong>Larger, more diverse datasets</strong> beyond FFmpeg/QEMU</li>
+                    <li><strong>Recall-optimized training</strong> — using class-weighted loss or precision/recall-targeted thresholds</li>
+                </ul>
+
+                <hr class="article-divider">
+
+                <!-- Inline PDF Viewer -->
+                <div class="pdf-embed-section">
+                    <h2>Full Paper</h2>
+                    <div class="pdf-wrapper">
+                        <div class="pdf-toolbar">
+                            <span>Chand &amp; Giri — Defect Code Detection (IEEE Format)</span>
+                            <a href="papers/defect-detection.pdf" target="_blank" rel="noopener" class="pdf-open-link">Open in new tab</a>
+                        </div>
+                        <iframe
+                            class="pdf-frame"
+                            src="papers/defect-detection.pdf"
+                            title="Defect Detection Paper">
+                        </iframe>
+                    </div>
+                </div>
+
+            </article>
+
+        </div>
+    </main>
+
+    <footer class="post-foot">
+        <div class="wrap post-foot-inner">
+            <span>© <span id="year">2026</span> Sameen Chand</span>
+            <span class="post-foot-links">
+                <a href="index.html">Home</a>
+                <a href="mailto:sameen.chand@usm.edu" id="email-link">Email</a>
+                <a href="https://github.com/sameenchand" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/sameenchand/" target="_blank" rel="noopener">LinkedIn</a>
+            </span>
+        </div>
+    </footer>
+
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
+        <div class="palette-backdrop" data-close></div>
+        <div class="palette-panel">
+            <input class="palette-input" id="palette-input" type="text" placeholder="Jump to a section, project or action…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+            <ul class="palette-list" id="palette-list" role="listbox"></ul>
+            <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="main.js" defer></script>
+</body>
+</html>

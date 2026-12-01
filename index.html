@@ -2,472 +2,800 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sameen Chand — Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sameen Chand — Software &amp; AI Engineer</title>
+    <meta name="description" content="Sameen Chand is a computer science senior at the University of Southern Mississippi (4.0 GPA) building agent platforms, MCP developer tools, applied ML research and quantitative risk tooling.">
+    <link rel="canonical" href="https://sameenchand.com.np/">
+    <meta property="og:title" content="Sameen Chand — Software &amp; AI Engineer">
+    <meta property="og:description" content="Building AI systems and the tools that keep them honest.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sameenchand.com.np/">
+    <meta property="og:image" content="https://sameenchand.com.np/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232447ff'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
+    <script>
+        // Apply saved theme before paint to avoid a flash
+        try {
+            const t = localStorage.getItem('theme');
+            if (t) document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sameen Chand",
+        "url": "https://sameenchand.com.np/",
+        "jobTitle": "Software & AI Engineer",
+        "description": "Computer science senior at the University of Southern Mississippi building agent platforms, MCP developer tools and applied ML research.",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Southern Mississippi" },
+        "worksFor": [
+            { "@type": "Organization", "name": "Institute for Advanced Analytics and Society" },
+            { "@type": "Organization", "name": "Employer Support Services" }
+        ],
+        "sameAs": [
+            "https://github.com/sameenchand",
+            "https://www.linkedin.com/in/sameenchand/",
+            "https://www.npmjs.com/package/@samsec/mcpx"
+        ]
+    }
+    </script>
+    <script type="speculationrules">
+    { "prerender": [{ "where": { "or": [{ "href_matches": "/blog-*" }, { "href_matches": "/lab.html" }] }, "eagerness": "moderate" }] }
+    </script>
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="#home">Sameen Chand</a>
-            </div>
-            <div class="nav-menu" id="nav-menu">
-                <a href="#about"      class="nav-link">About</a>
-                <a href="#skills"     class="nav-link">Skills</a>
-                <a href="#projects"   class="nav-link">Projects</a>
-                <a href="#experience" class="nav-link">Experience</a>
-                <a href="#leadership" class="nav-link">Leadership</a>
-                <a href="#blog"       class="nav-link">Blog</a>
-                <a href="#contact"    class="nav-link">Contact</a>
-            </div>
-            <div class="hamburger" id="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </div>
-    </nav>
+    <a class="skip-link" href="#work">Skip to content</a>
 
-    <!-- Hero -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <p class="hero-eyebrow">CS @ University of Southern Mississippi &nbsp;&middot;&nbsp; AI/ML Fellow @ Cornell Tech, Cornell University</p>
-                <h1 class="hero-title">Hey, I'm Sameen Chand</h1>
-                <p class="hero-subtitle">Building things at the intersection of AI, software, and real-world impact.</p>
-
-                <div class="quotes">
-                    <blockquote>"Strive not to be a success, but rather to be of value." — Albert Einstein</blockquote>
-                    <blockquote class="personal-quote">"Progress &gt; Perfection"</blockquote>
-                </div>
-
-                <div class="hero-buttons">
-                    <a href="mailto:sameen.chand@usm.edu" class="btn btn-primary">
-                        <i class="fas fa-envelope"></i> Email Me
-                    </a>
-                    <a href="https://www.linkedin.com/in/sameenchand/" target="_blank" class="btn btn-ghost">
-                        <i class="fab fa-linkedin"></i> LinkedIn
-                    </a>
-                    <a href="https://github.com/sameenchand" target="_blank" class="btn btn-ghost">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                </div>
+    <!-- Masthead -->
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <a href="#top" class="wordmark">Sameen Chand</a>
+            <nav class="masthead-nav" aria-label="Sections">
+                <a href="#work">Work</a>
+                <a href="#research">Research</a>
+                <a href="#markets">Markets</a>
+                <a href="#experience">Experience</a>
+                <a href="#writing">Writing</a>
+                <a href="#about">About</a>
+            </nav>
+            <div class="masthead-tools">
+                <button class="kbd-btn" id="palette-open" type="button" aria-haspopup="dialog" aria-controls="palette">
+                    <span class="kbd-btn-label">Menu</span>
+                    <kbd class="kbd-hint"><span class="mod-key">⌘</span>K</kbd>
+                </button>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+                </button>
             </div>
         </div>
-    </section>
+    </header>
 
-    <!-- About -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <p>I'm a Computer Science student at the University of Southern Mississippi (4.0 GPA, President's List, Full Tuition Scholarship). I love building things — from open-source dev tools to legal tech platforms to AI-powered data systems. Currently looking for internships where I can work on meaningful problems.</p>
-                <div class="about-highlights">
-                    <div class="highlight-item"><i class="fas fa-brain"></i><span>AI / ML</span></div>
-                    <div class="highlight-item"><i class="fas fa-code"></i><span>Software Eng</span></div>
-                    <div class="highlight-item"><i class="fas fa-chart-line"></i><span>Stock Market</span></div>
-                    <div class="highlight-item"><i class="fas fa-lightbulb"></i><span>Startups</span></div>
-                    <div class="highlight-item"><i class="fas fa-database"></i><span>Data &amp; Analytics</span></div>
-                    <div class="highlight-item"><i class="fas fa-briefcase"></i><span>Open to Roles</span></div>
+    <main id="top">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="wrap">
+                <div class="hero-meta">
+                    <span>Sameen Chand · Software &amp; AI Engineer</span>
+                    <span>B.S. Computer Science · Minor in Information Security · USM '27</span>
                 </div>
+
+                <h1 class="hero-title">
+                    Building AI systems <em>&amp;&nbsp;the tools</em> that keep them honest.
+                </h1>
+
+                <div class="hero-grid">
+                    <p class="hero-lede">
+                        I'm a computer science senior with a 4.0 GPA, a software &amp; AI engineer at the Institute for Advanced Analytics and Society, a part-time developer at Employer Support Services, and an AI/ML Fellow at Cornell Tech. I ship agent platforms, open-source tooling for the Model Context Protocol, and ML research that reports its failure cases next to its results.
+                    </p>
+                    <div class="hero-side">
+                        <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to Summer 2027 internships and new-grad roles in software, AI and quantitative research</p>
+                        <div class="hero-links">
+                            <a href="mailto:sameen.chand@usm.edu" class="btn btn-solid">Email me <span aria-hidden="true">→</span></a>
+                            <a href="https://github.com/sameenchand" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
+                            <a href="https://www.linkedin.com/in/sameenchand/" target="_blank" rel="noopener" class="btn btn-line">LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+
+                <dl class="figures">
+                    <div><dt>GPA, full-tuition scholar</dt><dd data-count="4" data-decimals="1">4.0</dd></div>
+                    <div><dt>MCP servers audited in a registry-wide census</dt><dd data-count="52325">52,325</dd></div>
+                    <div><dt>ship-tracking reports screened for vessels that go dark</dt><dd data-count="9.2" data-decimals="1" data-suffix="M">9.2M</dd></div>
+                    <div><dt>first-place research posters: Alabama REU and AI4ALL</dt><dd>2×</dd></div>
+                </dl>
+
+                <figure class="sim">
+                    <canvas id="sim" width="1200" height="260" role="img" aria-label="Decorative chart of simulated random-walk price paths"></canvas>
+                    <figcaption>
+                        <span>Fig. 0 — <span id="sim-n">32</span> simulated paths of geometric Brownian motion, one year of daily steps. μ = 7%, σ = 18%, seed <span id="sim-seed">7</span>. Not market data. <span id="sim-readout" class="sim-readout" aria-hidden="true"></span></span>
+                        <button type="button" id="sim-reseed" class="text-btn">Reseed ↻</button>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Tape: the numbers from the page below, on one line -->
+        <div class="tape" aria-label="Headline numbers from the projects below">
+            <div class="tape-track">
+                <ul><li><b>mcpx census</b>52,325 servers contacted</li><li><b>mcpx census</b>44% grade A · 25% grade F</li><li><b>DeepTrace</b>99.5% in-distribution on ASVspoof 2019 LA</li><li><b>DarkWater</b>9.2M position reports · 5,869 vessels</li><li><b>Portsight</b>26 of 31 fog nights warned</li><li><b>Update or Attack?</b>148 changed facts · 8 defenses</li><li><b>REU detector</b>mAP@50 0.86 validation · 0.74 held-out</li><li><b>Defect detection</b>27,318 functions · 0.65 accuracy</li><li><b>Quant terminal</b>13 tests against closed forms</li><li><b>REU poster</b>1st prize, ACT category</li><li><b>GPA</b>4.0</li></ul>
+                <ul aria-hidden="true"><li><b>mcpx census</b>52,325 servers contacted</li><li><b>mcpx census</b>44% grade A · 25% grade F</li><li><b>DeepTrace</b>99.5% in-distribution on ASVspoof 2019 LA</li><li><b>DarkWater</b>9.2M position reports · 5,869 vessels</li><li><b>Portsight</b>26 of 31 fog nights warned</li><li><b>Update or Attack?</b>148 changed facts · 8 defenses</li><li><b>REU detector</b>mAP@50 0.86 validation · 0.74 held-out</li><li><b>Defect detection</b>27,318 functions · 0.65 accuracy</li><li><b>Quant terminal</b>13 tests against closed forms</li><li><b>REU poster</b>1st prize, ACT category</li><li><b>GPA</b>4.0</li></ul>
             </div>
         </div>
-    </section>
 
-    <!-- Skills -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Programming</h3>
-                    <div class="skill-items">
-                        <span class="skill-item">Python</span>
-                        <span class="skill-item">TypeScript</span>
-                        <span class="skill-item">JavaScript</span>
-                        <span class="skill-item">C++</span>
-                        <span class="skill-item">SQL</span>
-                        <span class="skill-item">HTML / CSS</span>
+        <!-- Now -->
+        <section id="now" class="section now">
+            <div class="wrap">
+                <header class="section-head">
+                    <span class="section-num">§ 00</span>
+                    <h2>On the desk</h2>
+                    <p class="section-note">Everything running in parallel as of December 2026, alongside classes.</p>
+                </header>
+
+                <ol class="desk">
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Job</span>
+                        <div>
+                            <h3>EDT at the Institute for Advanced Analytics and Society</h3>
+                            <p>Software &amp; AI engineer since January. Research agents, the benchmark and grading system, the public Research API and security hardening for a platform that tracks how NOAA data gets used.</p>
+                        </div>
+                        <a href="#work" class="desk-link">§ 01 · 02</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Job</span>
+                        <div>
+                            <h3>Applicant tracking at Employer Support Services</h3>
+                            <p>Part-time developer since August. Recruiter tools, job-board distribution and the public careers pages of the company's HR platform.</p>
+                        </div>
+                        <a href="#work" class="desk-link">§ 01 · 03</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Fellowship</span>
+                        <div>
+                            <h3>FaithfulMed, with Google, at Cornell Tech</h3>
+                            <p>Break Through Tech AI Studio project with five teammates: a multi-agent system that rewrites clinical reports in plain language and checks every sentence against the source.</p>
+                        </div>
+                        <a href="#research" class="desk-link">§ 02</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Fellowship</span>
+                        <div>
+                            <h3>DeepTrace at the Mississippi AI Innovation Hub</h3>
+                            <p>Deepfake detection for evidence review, with a three-person team. Now testing the detectors on footage they have never seen.</p>
+                        </div>
+                        <a href="#work" class="desk-link">§ 01 · 04</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Research</span>
+                        <div>
+                            <h3>"Update or Attack?"</h3>
+                            <p>Paper draft showing that RAG poisoning defenses cannot tell a real knowledge update from an attack. Still to run: a larger reader model, more facts, and a human audit of the scoring.</p>
+                        </div>
+                        <a href="#research" class="desk-link">§ 02</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Open source</span>
+                        <div>
+                            <h3>mcpx and the registry census</h3>
+                            <p>The census of 52,325 MCP servers is live on the playground's quality page. Next is shipping the linter release behind it and writing up the results. Also four open pull requests to whatisit-nl2sh, a local natural-language-to-shell tool.</p>
+                        </div>
+                        <a href="#work" class="desk-link">§ 01 · 01</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Own time</span>
+                        <div>
+                            <h3>Quant Research Terminal</h3>
+                            <p>A portfolio risk report on real prices: risk attribution, crash replays and a bootstrap outlook. The maths runs in the <a href="lab.html" class="lab-link">lab</a>.</p>
+                        </div>
+                        <a href="#markets" class="desk-link">§ 03</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Own time</span>
+                        <div>
+                            <h3>Bug bounty</h3>
+                            <p>Getting back into authorized testing on public programs, scope-checked and on my own test accounts. Nothing new to report yet; the last finding was a privilege-escalation bug at Meta in 2021.</p>
+                        </div>
+                        <a href="#about" class="desk-link">§ 06</a>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Selected work -->
+        <section id="work" class="section">
+            <div class="wrap">
+                <header class="section-head">
+                    <span class="section-num">§ 01</span>
+                    <h2>Selected work</h2>
+                    <p class="section-note">Things I built and shipped. Each one lists a result and the limit I'd flag first.</p>
+                </header>
+
+                <article class="feature">
+                    <div class="feature-text">
+                        <div class="work-index">01 — Open source · 2026</div>
+                        <h3>MCP Playground &amp; mcpx</h3>
+                        <p>A browser playground and a command-line linter for the Model Context Protocol, the standard AI assistants use to call external tools. Connect to any server over Streamable HTTP, SSE or WebSocket, run its tools from generated forms and watch every JSON-RPC message. Servers that only ship on npm run inside the browser through a WebContainers sandbox. <code>mcpx</code> grades a server A–F on schema quality and token cost, from the terminal or as a GitHub Action.</p>
+                        <dl class="evidence">
+                            <div><dt>Result</dt><dd>Ran the linter across the whole official registry: 52,325 remote servers contacted, 28,335 graded. 44% earned an A, 25% an F, and the median server costs an agent 1,777 tokens before it does anything.</dd></div>
+                            <div><dt>Limit</dt><dd>26% of servers sit behind sign-in, so the census only sees the open half of the ecosystem.</dd></div>
+                        </dl>
+                        <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>WebContainers</li><li>MCP SDK</li><li>npm CLI</li></ul>
+                        <div class="links">
+                            <a href="https://www.mcpplayground.tech/" target="_blank" rel="noopener" class="link-primary">Live site ↗</a>
+                            <a href="https://www.mcpplayground.tech/quality" target="_blank" rel="noopener">Census dashboard ↗</a>
+                            <a href="blog-mcp-playground.html">Write-up</a>
+                            <a href="https://github.com/sameenchand/mcp-playground" target="_blank" rel="noopener">Playground repo</a>
+                            <a href="https://github.com/sameenchand/mcpx" target="_blank" rel="noopener">mcpx repo</a>
+                            <a href="https://www.npmjs.com/package/@samsec/mcpx" target="_blank" rel="noopener">npm</a>
+                        </div>
                     </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Data &amp; AI</h3>
-                    <div class="skill-items">
-                        <span class="skill-item">Pandas</span>
-                        <span class="skill-item">NumPy</span>
-                        <span class="skill-item">Scikit-learn</span>
-                        <span class="skill-item">PyTorch</span>
-                        <span class="skill-item">Matplotlib</span>
-                        <span class="skill-item">Seaborn</span>
-                        <span class="skill-item">NLP</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Web &amp; Frameworks</h3>
-                    <div class="skill-items">
-                        <span class="skill-item">Next.js</span>
-                        <span class="skill-item">Node.js</span>
-                        <span class="skill-item">Flask</span>
-                        <span class="skill-item">MCP SDK</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>Cloud &amp; Tools</h3>
-                    <div class="skill-items">
-                        <span class="skill-item">AWS</span>
-                        <span class="skill-item">GCP</span>
-                        <span class="skill-item">Git / GitHub</span>
-                        <span class="skill-item">Linux</span>
-                    </div>
+                    <figure class="terminal" aria-label="Summary of the mcpx registry census">
+                        <div class="terminal-bar"><span></span><span></span><span></span><b>mcpx census · 2026-11-29</b></div>
+<pre><span class="t-dim">$</span> npx @samsec/mcpx lint &lt;server&gt;
+<span class="t-dim">registry</span>   76,580 active servers
+<span class="t-dim">contacted</span>  52,325 remote endpoints
+<span class="t-dim">graded</span>     28,335
+
+<span class="t-ok">A</span> ████████████████████▏ 44%
+<span class="t-dim">B</span> █████ 11%
+<span class="t-dim">C</span> ███████ 15%
+<span class="t-dim">D</span> ██▌ 5%
+<span class="t-bad">F</span> ███████████▌ 25%<span class="caret" aria-hidden="true"></span></pre>
+                    </figure>
+                </article>
+
+                <ol class="work-list">
+                    <li class="work-row">
+                        <div class="work-index">02 — AI platform</div>
+                        <div class="work-body">
+                            <h3>EDT — Environmental Data Intelligence</h3>
+                            <p>Production research platform that measures how NOAA environmental data products get used downstream: a research agent runs in cloud sandboxes, finds data and literature through MCP tool servers, and writes cited reports with an impact score. I built the literature-search tool servers, the benchmark system that grades every release against expert-reviewed facts and alerts on regressions, report export, and most of the public Research API, which I own: quotas, idempotent requests, durable jobs and a live progress stream. More recently I hardened it: every API route behind a typed wrapper, tests that one user cannot read another's data, and rate limits on sign-in and password reset.</p>
+                            <dl class="evidence">
+                                <div><dt>Result</dt><dd>Live and in use. 340+ commits on the main branch, 69 merged pull requests and 500+ test cases since February 2026. A clean-up I led took import cycles from 17 to 0 and old-style error responses from 532 to 0.</dd></div>
+                                <div><dt>Limit</dt><dd>Employer codebase, so the source is private.</dd></div>
+                            </dl>
+                            <ul class="tags"><li>Next.js</li><li>Go</li><li>Python</li><li>Temporal</li><li>MCP</li><li>Cloud Run</li></ul>
+                        </div>
+                        <div class="links">
+                            <a href="https://edtra.aquaview.org/" target="_blank" rel="noopener" class="link-primary">Live ↗</a>
+                            <span class="org">IAAS · 2026 — now</span>
+                        </div>
+                    </li>
+                    <li class="work-row">
+                        <div class="work-index">03 — HR software</div>
+                        <div class="work-body">
+                            <h3>Applicant Tracking System at ESS</h3>
+                            <p>Part-time developer at Employer Support Services, an HR and payroll services company. I build the recruiting side of its platform: the recruiter dashboard and applicant pipeline, job-board distribution, the public careers and application pages, interview scheduling with calendar sync, recruiting reports, and the hand-off of a hire into payroll.</p>
+                            <dl class="evidence">
+                                <div><dt>Result</dt><dd>About 200 commits, 25 merged pull requests and 370+ test cases since August 2026, from database migrations and API routes through to the React screens.</dd></div>
+                                <div><dt>Limit</dt><dd>Employer codebase under a confidentiality agreement, so there is no source or screenshot to show, and the system is still being built rather than in production.</dd></div>
+                            </dl>
+                            <ul class="tags"><li>TypeScript</li><li>Node</li><li>React</li><li>Sequelize</li><li>AWS</li></ul>
+                        </div>
+                        <div class="links">
+                            <span class="org">ESS · 2026 — now</span>
+                        </div>
+                    </li>
+                    <li class="work-row">
+                        <div class="work-index">04 — Forensic ML</div>
+                        <div class="work-body">
+                            <h3>DeepTrace — Deepfake Detection for Evidence Review</h3>
+                            <p>Audio and video deepfake detection built with a three-person team through the Mississippi AI Innovation Hub. Uploads are fingerprinted with SHA-256 and every step lands in an append-only audit log. Detectors are frozen foundation encoders (CLIP ViT-L/14 for faces, wav2vec2 XLS-R for speech) with a small trained classifier on top, and each report carries the known error rate with a 95% confidence interval. I wrote most of the code: the web console and report logic, and the training, retraining and evaluation of the audio detector.</p>
+                            <dl class="evidence">
+                                <div><dt>Result</dt><dd>99.5% accuracy at a 0.27% false-positive rate on ASVspoof 2019 LA (71,237 clips).</dd></div>
+                                <div><dt>Limit</dt><dd>That number is on data like its training set. On real recordings it has never seen, it wrongly flags far too many, and a retrain has cut those false alarms by about a quarter without missing more fakes. Every report states the known error rate instead of hiding it.</dd></div>
+                            </dl>
+                            <ul class="tags"><li>PyTorch</li><li>CLIP</li><li>wav2vec2</li><li>AWS</li></ul>
+                        </div>
+                        <div class="links">
+                            <span class="org">MS AI Innovation Hub · 2026</span>
+                        </div>
+                    </li>
+                    <li class="work-row">
+                        <div class="work-index">05 — Hackathon</div>
+                        <div class="work-body">
+                            <h3>DarkWater — Finding Vessels That Go Dark</h3>
+                            <p>Screens public ship-tracking (AIS) data from the Gulf of Mexico for vessels that switch off their transmitters, fake their position, clone an identity or meet at sea. Seven detectors feed an explainable 0–100 risk score, and the console replays traffic and drafts an analyst brief for each vessel.</p>
+                            <dl class="evidence">
+                                <div><dt>Result</dt><dd>9.2M position reports from 5,869 vessels and 108 platforms screened. Learning receiver coverage from the data cut "went silent" alerts by 17%.</dd></div>
+                                <div><dt>Limit</dt><dd>Built on three days of traffic. Alerts are ranked leads for an analyst, not confirmed detections.</dd></div>
+                            </dl>
+                            <ul class="tags"><li>Python</li><li>FastAPI</li><li>Next.js</li><li>deck.gl</li></ul>
+                        </div>
+                        <div class="links">
+                            <span class="org">USM Hatchathon · Nov 2026</span>
+                        </div>
+                    </li>
+                    <li class="work-row">
+                        <div class="work-index">06 — Hackathon</div>
+                        <div class="work-body">
+                            <h3>Portsight — Fog Early Warning for Gulf Ports</h3>
+                            <p>Dense fog shuts down ship movements in the Mississippi Sound with little notice. Portsight is a forecasting pipeline and a pilot-facing app that warns hours ahead, built by a team of two for the Hatchathon. I led product and design; my teammate built the data pipeline and the model.</p>
+                            <dl class="evidence">
+                                <div><dt>Result</dt><dd>On held-out nights from Oct 2023 to Nov 2026 it warned on 26 of 31 dense-fog nights, a median 6.5 hours ahead, and flagged 63% of pre-fog hours against 30% for the weather baseline at the same false-alarm rate.</dd></div>
+                                <div><dt>Limit</dt><dd>31 fog nights is a small test set, and it still raises about one false alarm in five.</dd></div>
+                            </dl>
+                            <ul class="tags"><li>Python</li><li>Forecasting</li><li>Vercel</li></ul>
+                        </div>
+                        <div class="links">
+                            <a href="https://portsight-sandy.vercel.app" target="_blank" rel="noopener" class="link-primary">Live ↗</a>
+                            <span class="org">USM Hatchathon · Nov 2026</span>
+                        </div>
+                    </li>
+                    <li class="work-row">
+                        <div class="work-index">07 — Civic AI</div>
+                        <div class="work-body">
+                            <h3>Fraud-Sensitive Transcript Verification</h3>
+                            <p>Proof of concept for the Mississippi Board of Nursing, built with Mississippi ITS, AWS and the Mississippi AI Network. Classification pipelines flag anomalies in submitted academic credentials so reviewers look at the risky ones first.</p>
+                            <ul class="tags"><li>Python</li><li>ML</li><li>AWS</li></ul>
+                        </div>
+                        <div class="links">
+                            <a href="https://github.com/sameenchand/MSBON" target="_blank" rel="noopener">GitHub</a>
+                            <span class="org">MS ITS · AWS · MAIN</span>
+                        </div>
+                    </li>
+                    <li class="work-row">
+                        <div class="work-index">08 — Startup</div>
+                        <div class="work-body">
+                            <h3>Clean-Slate — Legal Tech for Expungement</h3>
+                            <p>A "TurboTax for expungement": checks whether a criminal record can be cleared under state rules and generates the court paperwork. Co-founded; won $1,000 at Hult Prize at USM and advanced to the national stage, plus $500 at the USM Hatchery Checkpoint Pitch.</p>
+                            <ul class="tags"><li>Co-founder</li><li>FastAPI</li><li>Next.js</li></ul>
+                        </div>
+                        <div class="links">
+                            <span class="org">Hult Prize · national stage</span>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Research -->
+        <section id="research" class="section">
+            <div class="wrap">
+                <header class="section-head">
+                    <span class="section-num">§ 02</span>
+                    <h2>Research</h2>
+                    <p class="section-note">Papers, posters and studies, with the numbers that matter.</p>
+                </header>
+
+                <ol class="papers">
+                    <li class="paper">
+                        <div class="paper-head">
+                            <span class="paper-kind">Draft in progress · not yet submitted · 2026</span>
+                            <h3>Update or Attack? Poisoning defenses for retrieval-augmented generation cannot tell a correction from a corruption</h3>
+                            <p>Defenses against RAG poisoning assume a passage that disagrees with the majority is malicious. A real knowledge update looks exactly like that. I formalise the two cases, then measure eight published defenses (five of them on all three reader models) on 148 facts that actually changed on Wikipedia, across three open reader models. This is a summary of a draft: the paper itself is not posted, experiments are still running, and these numbers may change.</p>
+                        </div>
+                        <table class="mini">
+                            <tbody>
+                                <tr><th scope="row">One fresh passage vs one stale copy</th><td>24–36% correct</td></tr>
+                                <tr><th scope="row">One fresh passage vs four stale copies</th><td>5–9% correct</td></tr>
+                                <tr><th scope="row">Attack disguised as an update succeeds</th><td>68–85%</td></tr>
+                                <tr><th scope="row">Updates accepted once passage dates are shown</th><td>59–72%</td></tr>
+                            </tbody>
+                        </table>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-head">
+                            <span class="paper-kind">REU poster · 1st prize, ACT category · University of Alabama · 2026</span>
+                            <h3>An AI-powered system for real-time micromobility detection on a college campus</h3>
+                            <p>Turns existing campus traffic cameras into a 24/7 counter for scooters, bicycles and e-bikes, with helmet use. A six-class YOLO11s detector trained on seven merged public datasets, deduplicated by hash to prevent leakage, with a ByteTrack layer that keeps counts unique across occlusions and camera dropouts. First author, with P. Pawar, A. Hudson, B. McManus, A. Yoder and D. Stavrinos.</p>
+                            <p class="paper-more"><a href="blog-micromobility.html" class="link-primary">Read the full write-up →</a></p>
+                        </div>
+                        <table class="mini">
+                            <tbody>
+                                <tr><th scope="row">Training images after merging</th><td>~27,000</td></tr>
+                                <tr><th scope="row">mAP@50, validation</th><td>0.86</td></tr>
+                                <tr><th scope="row">mAP@50, held-out test</th><td>0.74</td></tr>
+                                <tr><th scope="row">Recall on riders without helmets</th><td>0.56</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="paper-media">
+                            <figure>
+                                <img src="assets/reu/award.jpg" width="1060" height="1062" loading="lazy" alt="Sameen holding the first-prize certificate at the University of Alabama REU poster competition">
+                                <figcaption>First prize, ACT category · July 2026</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="assets/reu/poster-session.jpg" width="880" height="914" loading="lazy" alt="Sameen explaining the poster to a visitor at the poster session">
+                                <figcaption>Walking a visitor through the results</figcaption>
+                            </figure>
+                            <a class="poster-thumb" href="papers/micromobility-poster.pdf" target="_blank" rel="noopener">
+                                <img src="assets/micromobility-poster.jpg" width="1400" height="1050" loading="lazy" alt="Research poster: AI-Powered Real-Time Micromobility Detection on a College Campus">
+                                <span>Open the poster (PDF) ↗</span>
+                            </a>
+                        </div>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-head">
+                            <span class="paper-kind">REU pipeline · University of Alabama · 2026</span>
+                            <h3>Finding sag and crest curves at intersections from public elevation data</h3>
+                            <p>A second REU project. Given the coordinates of an intersection and the roads meeting it, the pipeline pulls LiDAR-derived elevations from the USGS 3DEP service, works out which arms form the through-road by their angles, computes the incoming and outgoing grades over Haversine distances, and labels the vertical curve as a sag or a crest with a severity level from 1 to 3. It also draws a 2D elevation profile for every intersection.</p>
+                        </div>
+                        <table class="mini">
+                            <tbody>
+                                <tr><th scope="row">Intersections processed</th><td>497</td></tr>
+                                <tr><th scope="row">Elevation source</th><td>USGS 3DEP, 1–3 m</td></tr>
+                                <tr><th scope="row">Classifier</th><td>A = G1 − G2</td></tr>
+                                <tr><th scope="row">Flat below</th><td>0.90 m change</td></tr>
+                            </tbody>
+                        </table>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-head">
+                            <span class="paper-kind">Course paper · with R. Giri · 2026</span>
+                            <h3>Intelligent code defect detection: a comparative study of TF-IDF, XGBoost and CodeBERT</h3>
+                            <p>Three ways of spotting vulnerable C/C++ functions on the CodeXGLUE benchmark. CodeBERT wins on accuracy, and SHAP shows it is matching vocabulary rather than reasoning about the program. <a href="blog-defect-detection.html">Read the write-up and paper →</a></p>
+                        </div>
+                        <table class="mini">
+                            <tbody>
+                                <tr><th scope="row">Functions in the benchmark</th><td>27,318</td></tr>
+                                <tr><th scope="row">Accuracy: TF-IDF / XGBoost / CodeBERT</th><td>0.61 / 0.56 / 0.65</td></tr>
+                                <tr><th scope="row">Defect recall, best model</th><td>0.47</td></tr>
+                            </tbody>
+                        </table>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-head">
+                            <span class="paper-kind">AI4ALL Ignite · 1st place, technical depth · 2026</span>
+                            <h3>Smarter marketplaces: NLP-based counterfeit detection in online reviews</h3>
+                            <p>Fine-tuned transformer models and VADER sentiment scoring over Amazon reviews to flag listings whose reviews read like counterfeits, with fairness and explainability checks on the classifier.</p>
+                        </div>
+                        <table class="mini">
+                            <tbody>
+                                <tr><th scope="row">Reviews analysed</th><td>34,000+</td></tr>
+                                <tr><th scope="row">Symposium result</th><td>1st, technical depth</td></tr>
+                            </tbody>
+                        </table>
+                    </li>
+                    <li class="paper">
+                        <div class="paper-head">
+                            <span class="paper-kind">Break Through Tech AI Studio · with Google · 2026</span>
+                            <h3>FaithfulMed: rewriting clinical reports for patients without adding claims</h3>
+                            <p>A five-agent pipeline (extract, simplify, verify, refine, check readability) on Gemini and Google's Agent Development Kit, built by a team of six. I wrote the Refiner agent and its evaluation harness, wired the bounded verifier-to-refiner loop, adjudicated part of the gold annotations, and built the interactive demo that streams each agent's trace.</p>
+                        </div>
+                        <table class="mini">
+                            <tbody>
+                                <tr><th scope="row">Agents in the pipeline</th><td>5</td></tr>
+                                <tr><th scope="row">Team</th><td>6 fellows</td></tr>
+                                <tr><th scope="row">Demo</th><td>FastAPI + React</td></tr>
+                                <tr><th scope="row">Mean reading grade, test set (n=48)</th><td>9.0</td></tr>
+                                <tr><th scope="row">Outputs at grade 8 or below</th><td>33% · target 80%</td></tr>
+                            </tbody>
+                        </table>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Markets -->
+        <section id="markets" class="section">
+            <div class="wrap">
+                <header class="section-head">
+                    <span class="section-num">§ 03</span>
+                    <h2>Markets &amp; quantitative work</h2>
+                    <p class="section-note">Risk maths and time series. No claim here to have beaten the market. <a href="lab.html" class="lab-link">Try the maths in the lab →</a></p>
+                </header>
+
+                <div class="quant-grid">
+                    <article class="quant-card quant-lead">
+                        <span class="paper-kind">In progress · Dec 2026</span>
+                        <h3>Quant Research Terminal</h3>
+                        <p>Enter tickers and weights and get the report a risk desk would write: return, volatility, Sharpe, drawdown, beta and historical VaR/CVaR against the S&amp;P 500, each holding's share of risk next to its share of capital, and how today's mix would have gone through 2008, 2011, Q4 2018, COVID and 2022.</p>
+                        <ul class="method">
+                            <li><b>Risk share</b><span class="formula">w<sub>i</sub>(Σw)<sub>i</sub> / wᵀΣw</span></li>
+                            <li><b>Tail risk</b><span>Historical VaR and CVaR, not parametric</span></li>
+                            <li><b>Outlook</b><span>1,000 histories resampled in 10-day blocks, which keeps fat tails and volatility clustering</span></li>
+                            <li><b>Rebalancing</b><span>Long-only minimum-volatility by projected gradient descent, and risk parity</span></li>
+                            <li><b>Checks</b><span>13 unit tests against closed-form answers</span></li>
+                        </ul>
+                        <p class="caveat"><b>Limits.</b> Prices come from an unofficial Yahoo Finance endpoint. The portfolio is assumed to rebalance daily with no trading costs, and the bootstrap assumes the future resembles the sample window.</p>
+                        <ul class="tags"><li>JavaScript</li><li>Node</li><li>Canvas</li><li>Zero dependencies</li></ul>
+                        <div class="links"><a href="lab.html" class="link-primary">Risk attribution in the lab →</a></div>
+                    </article>
+
+                    <article class="quant-card">
+                        <span class="paper-kind">Time series · 2026</span>
+                        <h3>Forecasting the S&amp;P Composite</h3>
+                        <p>Shiller's monthly series, log-transformed, with a linear trend and AR and ARIMA(1,1,1) models on the residual. Trained on 1871–2008 and scored on 207 held-out months from 2009 on.</p>
+                        <p class="caveat"><b>Limit.</b> The fit on log price levels is dominated by the long-run trend. It says little about month-to-month returns, which is where the money is.</p>
+                        <ul class="tags"><li>R</li><li>ARIMA</li></ul>
+                    </article>
+
+                    <article class="quant-card">
+                        <span class="paper-kind">Prototype · 2026</span>
+                        <h3>StockPulse</h3>
+                        <p>Scores retail attention against price: Reddit mention counts, prices and news go into rule-based signals that sort each ticker into pre-rally, breakout, peak or trap.</p>
+                        <p class="caveat"><b>Limit.</b> Not backtested yet, so the signals are hypotheses. It needs a walk-forward test with trading costs before I'd claim anything.</p>
+                        <ul class="tags"><li>Node</li><li>SQLite</li></ul>
+                    </article>
+
+                    <article class="quant-card">
+                        <span class="paper-kind">Live · since 2024</span>
+                        <h3>Stock Average Calculator</h3>
+                        <p>Small Flask app for position maths: weighted average cost, profit and loss with return, and how many shares it takes to reach a target average.</p>
+                        <div class="links">
+                            <a href="https://stock-average-calculator-5mgs.onrender.com" target="_blank" rel="noopener" class="link-primary">Live ↗</a>
+                            <a href="https://github.com/sameenchand/stock-average-tool" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </article>
+
+                    <article class="quant-card">
+                        <span class="paper-kind">C++ · 2025</span>
+                        <h3>Market Metrics</h3>
+                        <p>Console analyser for daily stock data. Records live in a hand-written AVL tree, so inserts and lookups stay logarithmic, with moving averages, volatility and a trade simulator that charges commission.</p>
+                        <p class="caveat"><b>Limit.</b> A data-structures project. It describes prices; it does not test a strategy.</p>
+                        <div class="links">
+                            <a href="https://github.com/sameenchand/Market-Metrics" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </article>
+
+                    <article class="quant-card quant-wide">
+                        <span class="paper-kind">Flask · 2025</span>
+                        <h3>Equity DD</h3>
+                        <p>Due-diligence checklist for retail investors: 30+ items in six categories, fundamentals pulled from Yahoo Finance, automatic red-flag detection and a PDF report. The 0–100 score shows its own breakdown, and a critical red flag caps it at 60.</p>
+                        <p class="caveat"><b>Limit.</b> The score is a weighting I chose, not a model fitted to outcomes. It organises research and does not predict returns.</p>
+                        <div class="links">
+                            <a href="https://github.com/sameenchand/Equity-DD" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Projects</h2>
-            <div class="projects-grid">
+        <!-- Experience -->
+        <section id="experience" class="section">
+            <div class="wrap">
+                <header class="section-head">
+                    <span class="section-num">§ 04</span>
+                    <h2>Experience</h2>
+                </header>
 
-                <!-- MCP Playground -->
-                <div class="project-card">
-                    <div class="project-meta">
-                        <div class="project-tags">
-                            <span class="tag">Next.js</span>
-                            <span class="tag">TypeScript</span>
-                            <span class="tag">Open Source</span>
+                <ol class="ledger">
+                    <li>
+                        <span class="ledger-date">Aug 2026 — now</span>
+                        <div>
+                            <h3>Junior Software Developer</h3>
+                            <p class="ledger-org">Employer Support Services · Part-time · Remote</p>
+                            <p>Full-lifecycle development on the company's HR platform, mostly its applicant tracking system: recruiter tools, job-board distribution, public careers pages and the tests around them.</p>
                         </div>
-                    </div>
-                    <h3 class="project-title">MCP Playground &amp; mcpx</h3>
-                    <p class="project-description">Open-source browser playground for Model Context Protocol — browse 692 servers, connect via Streamable HTTP/SSE/WebSocket, inspect and execute tools live. Client-side WASM sandbox via WebContainers runs stdio servers entirely in-browser. Ships a 19-rule schema linter, quality dashboard, and public REST API. Published <code>@samsec/mcpx</code> to npm as a CLI and GitHub Action for CI linting.</p>
-                    <div class="project-links">
-                        <a href="https://www.mcpplayground.tech/" target="_blank" class="proj-link-primary">Live <i class="fas fa-external-link-alt"></i></a>
-                        <a href="https://github.com/sameenchand/mcp-playground" target="_blank" class="proj-link"><i class="fab fa-github"></i> Playground</a>
-                        <a href="https://github.com/sameenchand/mcpx" target="_blank" class="proj-link"><i class="fab fa-github"></i> mcpx</a>
-                        <a href="https://www.npmjs.com/package/@samsec/mcpx" target="_blank" class="proj-link"><i class="fab fa-npm"></i> npm</a>
-                    </div>
-                </div>
-
-                <!-- EDT -->
-                <div class="project-card">
-                    <div class="project-meta">
-                        <div class="project-tags">
-                            <span class="tag">AI Platform</span>
-                            <span class="tag">Multi-Agent</span>
-                            <span class="tag">MCP</span>
+                    </li>
+                    <li>
+                        <span class="ledger-date">Jan 2026 — now</span>
+                        <div>
+                            <h3>Software &amp; AI Engineer</h3>
+                            <p class="ledger-org">Institute for Advanced Analytics and Society · Hattiesburg, MS</p>
+                            <p>Building EDT, a production AI platform for NOAA environmental data impact analysis: secure sandboxes for coding agents, multi-agent research workflows, MCP tool servers, release benchmarking, the Research API and its security hardening.</p>
                         </div>
-                    </div>
-                    <h3 class="project-title">EDT — Environmental Data Intelligence Platform</h3>
-                    <p class="project-description">Production-ready AI platform analyzing downstream utilization and impact of NOAA environmental data products for scientific and operational decision support. Engineered secure remote sandboxes to execute Claude Code for automated, high-speed analysis. Architected multi-agent research workflows and a centralized publication library. Implemented MCP tool integrations to enhance model capabilities within NOAA's data assembly hubs.</p>
-                    <div class="project-links">
-                        <a href="https://edtra.aquaview.org/" target="_blank" class="proj-link-primary">Live <i class="fas fa-external-link-alt"></i></a>
-                        <span class="proj-org">Institute for Advanced Analytics and Society</span>
-                    </div>
-                </div>
-
-                <!-- Clean-Slate -->
-                <div class="project-card">
-                    <div class="project-meta">
-                        <div class="project-tags">
-                            <span class="tag">Legal Tech</span>
-                            <span class="tag">Co-Founder</span>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Clean-Slate — Legal Tech for Expungement</h3>
-                    <p class="project-description">Automated platform making expungement accessible — a "TurboTax for expungement." Guides eligible individuals through state-specific legal requirements and generates accurate court documents with a built-in eligibility engine. Secured $1,000 via Hult Prize at USM and advanced to the National stage. Awarded $500 through the USM Hatchery Checkpoint Pitch Competition.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/sameenchand" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a>
-                    </div>
-                </div>
-
-                <!-- MSBON -->
-                <div class="project-card">
-                    <div class="project-meta">
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">ML</span>
-                            <span class="tag">Open Source</span>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Fraud-Sensitive Transcript Verification System</h3>
-                    <p class="project-description">Open-source fraud detection and transcript verification system for the Mississippi Board of Nursing — built in collaboration with the Mississippi Department of ITS, Amazon Web Services, and the Mississippi Artificial Intelligence Network (AI Innovation Hub). Identifies anomalies in submitted academic credentials through automated classification pipelines.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/sameenchand/MSBON" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a>
-                        <span class="proj-org">MS ITS · AWS · MAIN</span>
-                    </div>
-                </div>
-
-                <!-- NLP Counterfeit Detection -->
-                <div class="project-card">
-                    <div class="project-meta">
-                        <div class="project-tags">
-                            <span class="tag">NLP</span>
-                            <span class="tag">ML</span>
-                            <span class="tag">AI4ALL</span>
-                        </div>
-                    </div>
-                    <h3 class="project-title">Smarter Marketplaces — NLP Counterfeit Detection</h3>
-                    <p class="project-description">Fine-tuned transformer-based ML models and analyzed 34,000+ Amazon reviews using NLP (VADER) and sentiment scoring to detect counterfeit listings. Awarded 1st Place in the Technical Depth Poster Category at the AI4ALL research symposium.</p>
-                    <div class="project-links">
-                        <a href="https://github.com/sameenchand" target="_blank" class="proj-link"><i class="fab fa-github"></i> GitHub</a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <h2 class="section-title">Experience</h2>
-            <div class="timeline">
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Research Intern — Autonomous &amp; Connected Transportation <span class="badge-upcoming">Upcoming</span></h3>
-                            <span class="timeline-duration">May 2026 – Jul 2026</span>
-                        </div>
-                        <p class="timeline-org">Alabama Transportation Institute (ATI) · NSF &amp; USDA REU · University of Alabama · Tuscaloosa, AL</p>
-                        <p>Selected for a competitive 10-week NSF/USDA-funded Research Experience for Undergraduates (REU) in the ACT program, focused on autonomous and connected transportation research</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
+                    </li>
+                    <li>
+                        <span class="ledger-date">Mar 2026 — now</span>
+                        <div>
                             <h3>AI/ML Fellow</h3>
-                            <span class="timeline-duration">Mar 2026 – Present</span>
+                            <p class="ledger-org">Break Through Tech · Cornell Tech, Cornell University · Remote</p>
+                            <p>One-year fellowship selected from a national applicant pool. Foundational ML curriculum, then an AI Studio engineering project with Google as the industry partner (FaithfulMed).</p>
                         </div>
-                        <p class="timeline-org">Break Through Tech · Cornell Tech, Cornell University · Remote</p>
-                        <p>Selected from a competitive national applicant pool for a one-year AI/ML fellowship, completing a rigorous foundational curriculum and engineering project for an industry partner during the AI Studio phase.</p>
-                    </div>
-                </div>
-
-
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Software and AI Engineer</h3>
-                            <span class="timeline-duration">Jan 2026 – Present</span>
+                    </li>
+                    <li>
+                        <span class="ledger-date">Feb 2026 — now</span>
+                        <div>
+                            <h3>AI Innovation Hub Fellow</h3>
+                            <p class="ledger-org">Mississippi ITS · AWS · Mississippi AI Network</p>
+                            <p>Applied AI for public-sector use cases: fraud-sensitive transcript verification for the Board of Nursing, then deepfake detection with forensic-grade reporting.</p>
                         </div>
-                        <p class="timeline-org">Institute for Advanced Analytics and Society · Part-time · Hattiesburg, MS</p>
-                        <p>Developed EDT, a production AI platform for NOAA environmental data impact analysis. Engineered secure remote sandboxes for Claude Code, architected multi-agent research workflows, and implemented MCP tool integrations.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>AI Innovation Hub Fellow — Software Engineer</h3>
-                            <span class="timeline-duration">Feb 2026 – Present</span>
+                    </li>
+                    <li>
+                        <span class="ledger-date">May — Jul 2026</span>
+                        <div>
+                            <h3>Undergraduate Research Intern, REU</h3>
+                            <p class="ledger-org">TRIP Lab · Alabama Transportation Institute · University of Alabama</p>
+                            <p>Autonomous and connected transportation REU; the poster won 1st prize in the ACT category. Trained a six-class YOLO11s detector and a ByteTrack counting layer that turn campus cameras into a real-time micromobility data collector. Mentor: Dr. Despina Stavrinos.</p>
                         </div>
-                        <p class="timeline-org">Mississippi Department of ITS · AWS · MAIN · Mississippi Board of Nursing</p>
-                        <p>Selected from a competitive applicant pool to implement AI solutions for Mississippi. Building a fraud-sensitive transcript verification system with automated classification pipelines to detect anomalies in submitted academic credentials.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
+                    </li>
+                    <li>
+                        <span class="ledger-date">Sep 2025 — Jan 2026</span>
+                        <div>
                             <h3>AI4ALL Ignite Research Fellow</h3>
-                            <span class="timeline-duration">Sep 2025 – Jan 2026</span>
+                            <p class="ledger-org">AI4ALL · Remote</p>
+                            <p>1st place, Technical Depth poster. Fine-tuned transformer models on 34,000+ reviews for counterfeit detection and worked on fairness and explainability.</p>
                         </div>
-                        <p class="timeline-org">AI4ALL · Remote</p>
-                        <p>Awarded 1st Place in the Technical Depth Poster Category at the final research symposium. Fine-tuned transformer-based ML models and analyzed 34,000+ Amazon reviews using NLP for counterfeit detection. Contributed to Responsible AI initiatives around model fairness and explainability.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
+                    </li>
+                    <li>
+                        <span class="ledger-date">Jun — Jul 2025</span>
+                        <div>
                             <h3>Data Science Intern</h3>
-                            <span class="timeline-duration">Jun 2025 – Jul 2025</span>
+                            <p class="ledger-org">East Carolina University · FS3 Summer School · Greenville, NC</p>
+                            <p>Automated ETL pipelines for environmental datasets and used Mann–Whitney U tests to judge whether water interventions worked.</p>
                         </div>
-                        <p class="timeline-org">East Carolina University · FS3 Summer School · Greenville, NC</p>
-                        <p>Automated ETL pipelines for ingestion and analysis of environmental datasets. Applied Mann–Whitney U testing to evaluate intervention effectiveness. Visualized complex environmental trends using Matplotlib and Seaborn.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
+                    </li>
+                    <li>
+                        <span class="ledger-date">Aug 2024 — Nov 2025</span>
+                        <div>
                             <h3>Undergraduate Research Assistant</h3>
-                            <span class="timeline-duration">Aug 2024 – Nov 2025</span>
+                            <p class="ledger-org">SPEN Lab, University of Southern Mississippi</p>
+                            <p>Research on secure, privacy-preserving networking for dynamic wireless EV charging.</p>
                         </div>
-                        <p class="timeline-org">SPEN Lab, USM · Part-time · Hattiesburg, MS</p>
-                        <p>Conducted research on secure and privacy-preserving networking strategies for dynamic wireless EV charging. Evaluated scalability and security in emerging network architectures.</p>
-                    </div>
-                </div>
+                    </li>
+                </ol>
 
-            </div>
-
-            <div class="awards-section">
-                <h3 class="awards-title">Honors &amp; Awards</h3>
-                <div class="awards-grid">
-                    <div class="award-item">
-                        <h4>President's List</h4>
-                        <p>Fall 2024, Spring 2025 &amp; Fall 2025</p>
-                        <p>University of Southern Mississippi</p>
+                <div class="split">
+                    <div>
+                        <h3 class="sub-head">Honors</h3>
+                        <ul class="plain-list">
+                            <li><b>1st Prize, REU Poster Competition</b><span>ACT category · University of Alabama · 2026</span></li>
+                            <li><b>Full Tuition Scholarship</b><span>University of Southern Mississippi</span></li>
+                            <li><b>President's List</b><span>Fall 2024 · Spring 2025 · Fall 2025</span></li>
+                            <li><b>1st Place, Technical Depth Poster</b><span>AI4ALL Ignite Research Symposium · 2026</span></li>
+                            <li><b>Hult Prize at USM — $1,000</b><span>Advanced to the national stage</span></li>
+                            <li><b>Checkpoint Pitch — $500</b><span>USM Hatchery</span></li>
+                            <li><b>Meta Hall of Fame</b><span>Found a privilege-escalation bug and worked with Meta engineers on the patch · 2021</span></li>
+                        </ul>
                     </div>
-                    <div class="award-item">
-                        <h4>Meta Hall of Fame</h4>
-                        <p>Discovered privilege escalation vulnerability</p>
-                        <p>Collaborated with Meta engineers on patch · 2021</p>
-                    </div>
-                    <div class="award-item">
-                        <h4>Hult Prize at USM</h4>
-                        <p>$1,000 · Advanced to National Stage</p>
-                        <p>Clean-Slate · 2026</p>
-                    </div>
-                    <div class="award-item">
-                        <h4>Checkpoint Pitch Competition</h4>
-                        <p>$500 · USM Hatchery</p>
-                        <p>Clean-Slate · 2026</p>
-                    </div>
-                    <div class="award-item">
-                        <h4>AI4ALL Symposium</h4>
-                        <p>1st Place — Technical Depth Poster</p>
-                        <p>2026</p>
+                    <div>
+                        <h3 class="sub-head">Leadership</h3>
+                        <ul class="plain-list">
+                            <li><b>Academic &amp; Membership Chair</b><span>NSBE, USM Chapter · workshops and resume reviews for 50+ members · 2025 — now</span></li>
+                            <li><b>CSCE Ambassador</b><span>School of Computing Sciences &amp; Computer Engineering, USM · 2026 — now</span></li>
+                            <li><b>Executive</b><span>Google Developer Group, USM · RoboSoccer Tournament and DevFest · 2025</span></li>
+                            <li><b>International Student Ambassador &amp; Mentor</b><span>USM ISSS · 2024 — 2025</span></li>
+                            <li><b>Photographer &amp; Videographer</b><span>Roy Howard Community Journalism Center · 35+ published stories across south Mississippi · 2025 — 2026</span></li>
+                        </ul>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Leadership & Organizations -->
-    <section id="leadership" class="leadership">
-        <div class="container">
-            <h2 class="section-title">Leadership &amp; Organizations</h2>
-            <div class="timeline">
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Academic &amp; Membership Chair</h3>
-                            <span class="timeline-duration">Aug 2025 – Present</span>
-                        </div>
-                        <p class="timeline-org">National Society of Black Engineers (NSBE), USM Chapter</p>
-                        <p>Led technical workshops and resume reviews for 50+ members. Organize study sessions, tutoring programs, and professional development workshops to support underrepresented students in STEM.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Executive</h3>
-                            <span class="timeline-duration">Aug 2025 – Dec 2025</span>
-                        </div>
-                        <p class="timeline-org">Google Developers Group (GDG), USM</p>
-                        <p>Orchestrated technical events including RoboSoccer Tournament and DevFest. Organized coding workshops, academic initiatives, and community events to increase student engagement in tech.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>CSCE Ambassador</h3>
-                            <span class="timeline-duration">Feb 2026 – Present</span>
-                        </div>
-                        <p class="timeline-org">Computer Science Department, USM</p>
-                        <p>Represent the CS department to prospective students through tours, events, and info sessions. Support student engagement through panels, workshops, and mentorship activities.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>International Student Ambassador &amp; Mentor</h3>
-                            <span class="timeline-duration">Aug 2024 – Aug 2025</span>
-                        </div>
-                        <p class="timeline-org">International Student and Scholar Services, USM</p>
-                        <p>Mentored incoming international students through academic, social, and cultural transition to university life in the US. Led orientation sessions, campus tours, and community-building events.</p>
-                    </div>
-                </div>
-
+        <!-- Writing -->
+        <section id="writing" class="section">
+            <div class="wrap">
+                <header class="section-head">
+                    <span class="section-num">§ 05</span>
+                    <h2>Writing</h2>
+                </header>
+                <ul class="writing-list">
+                    <li>
+                        <a href="blog-micromobility.html">
+                            <span class="writing-date">Jul 2026</span>
+                            <span class="writing-title">Counting scooters with the cameras a campus already has</span>
+                            <span class="writing-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="blog-defect-detection.html">
+                            <span class="writing-date">May 2026</span>
+                            <span class="writing-title">Detecting buggy code with ML: what I learned building a defect detector</span>
+                            <span class="writing-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="blog-mcp-playground.html">
+                            <span class="writing-date">Apr 2026</span>
+                            <span class="writing-title">Building the quality layer for MCP: MCP Playground &amp; mcpx</span>
+                            <span class="writing-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="blog-git-github.html">
+                            <span class="writing-date">Notes</span>
+                            <span class="writing-title">Quick revision on Git and GitHub</span>
+                            <span class="writing-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                </ul>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Blog -->
-    <section id="blog" class="blog">
-        <div class="container">
-            <h2 class="section-title">Blog</h2>
-            <div class="blog-grid">
-                <div class="blog-card">
-                    <div class="blog-header">
-                        <h3>Building the Quality Layer for MCP: MCP Playground &amp; mcpx</h3>
-                        <span class="blog-date">Apr 2026</span>
-                    </div>
-                    <p class="blog-summary">How I built an open-source browser playground and CLI linter for the Model Context Protocol — and what scanning 641 servers revealed about the state of the MCP ecosystem.</p>
-                    <div class="blog-actions">
-                        <a href="blog-mcp-playground.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-                <div class="blog-card">
-                    <div class="blog-header">
-                        <h3>Quick Revision on Git and GitHub</h3>
-                        <span class="blog-date">Recent</span>
-                    </div>
-                    <p class="blog-summary">A quick, beginner-friendly guide to Git and GitHub commands — version control essentials every developer should know.</p>
-                    <div class="blog-actions">
-                        <a href="blog-git-github.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="wrap">
+                <header class="section-head">
+                    <span class="section-num">§ 06</span>
+                    <h2>About</h2>
+                </header>
+                <div class="about-grid">
+                    <div class="about-copy">
+                        <p class="pull">From Nepal to Mississippi. I came to study computer science and stayed for the research.</p>
+                        <p>I'm a CS senior at the University of Southern Mississippi on a full-tuition scholarship. Most of what I build sits where research meets production: agent platforms that have to run every day, developer tools that make the MCP ecosystem easier to trust, and ML studies that ask why a model works and where it stops working.</p>
+                        <p>I got into security early, reporting a privilege-escalation bug to Meta in 2021, and that habit of looking for the failure case has stuck. It's also why I like quantitative work: a risk number is only useful if you know what it leaves out.</p>
+                        <p>I like starting things too. I co-founded Clean-Slate and took it to the Hult Prize national stage, and I keep shipping small products to see which ones people use.</p>
 
-    <!-- Contact -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Contact</h2>
-            <div class="contact-content">
-                <p class="contact-intro">Let's connect and build something.</p>
-                <div class="contact-links">
-                    <a href="mailto:sameen.chand@usm.edu" class="contact-link">
-                        <i class="fas fa-envelope"></i>
-                        <span>Email</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/sameenchand/" target="_blank" class="contact-link">
-                        <i class="fab fa-linkedin"></i>
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="https://github.com/sameenchand" target="_blank" class="contact-link">
-                        <i class="fab fa-github"></i>
-                        <span>GitHub</span>
-                    </a>
+                        <h3 class="sub-head now-head">Off the clock</h3>
+                        <p class="offclock">Guitar solos, mostly. The rotation is classic rock and anything with a guitar line worth rewinding:</p>
+                        <ul class="rotation" aria-label="Artists in rotation">
+                            <li><a href="https://open.spotify.com/search/Pink%20Floyd" target="_blank" rel="noopener">Pink Floyd</a></li>
+                            <li><a href="https://open.spotify.com/search/David%20Gilmour" target="_blank" rel="noopener">David Gilmour</a></li>
+                            <li><a href="https://open.spotify.com/search/Guns%20N%27%20Roses" target="_blank" rel="noopener">Guns N' Roses</a></li>
+                            <li><a href="https://open.spotify.com/search/Eric%20Clapton" target="_blank" rel="noopener">Eric Clapton</a></li>
+                            <li><a href="https://open.spotify.com/search/The%20Beatles" target="_blank" rel="noopener">The Beatles</a></li>
+                            <li><a href="https://open.spotify.com/search/Radiohead" target="_blank" rel="noopener">Radiohead</a></li>
+                            <li><a href="https://open.spotify.com/search/Queen" target="_blank" rel="noopener">Queen</a></li>
+                            <li><a href="https://open.spotify.com/search/Metallica" target="_blank" rel="noopener">Metallica</a></li>
+                            <li><a href="https://open.spotify.com/search/Steve%20Lacy" target="_blank" rel="noopener">Steve Lacy</a></li>
+                        </ul>
+                        <div class="lick">
+                            <button type="button" id="lick" class="btn btn-line" aria-pressed="false">
+                                <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span id="lick-label">Play a lick</span>
+                            </button>
+                            <span class="lick-note">A minor pentatonic, synthesised in your browser with Karplus–Strong plucked strings. No audio files.</span>
+                        </div>
+                    </div>
+                    <div class="about-facts">
+                        <div class="fact-block">
+                            <h3 class="sub-head">Education</h3>
+                            <p><b>B.S. Computer Science, GPA 4.0</b><br>Minor in Information Security<br>University of Southern Mississippi · 2024 — 2027</p>
+                            <p><b>AI/ML Fellow</b><br>Break Through Tech, Cornell Tech · 2026 — 2027</p>
+                        </div>
+                        <div class="fact-block">
+                            <h3 class="sub-head">Toolkit</h3>
+                            <dl class="toolkit">
+                                <dt>Languages</dt><dd>Python, TypeScript, JavaScript, C++, SQL, R</dd>
+                                <dt>ML &amp; data</dt><dd>PyTorch, scikit-learn, Transformers, YOLO, Pandas, NumPy</dd>
+                                <dt>Web</dt><dd>Next.js, Node.js, FastAPI, Flask, MCP SDK</dd>
+                                <dt>Infra</dt><dd>AWS, GCP, Linux, Git, GitHub Actions</dd>
+                            </dl>
+                        </div>
+                        <div class="fact-block">
+                            <h3 class="sub-head">Coursework</h3>
+                            <p class="muted">Probability &amp; Statistics, Linear Algebra, Discrete Mathematics, Time Series Analysis, Machine Learning, Artificial Intelligence, Data Structures &amp; Algorithms, Operating Systems, Database Design, Language Theory</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Sameen Chand. All rights reserved.</p>
+    </main>
+
+    <!-- Contact / footer -->
+    <footer id="contact" class="contact">
+        <div class="wrap">
+            <span class="section-num">§ 07</span>
+            <h2 class="contact-title">Let's build <em>something</em> together.</h2>
+            <p class="contact-note">Internships, new-grad roles, research collaborations or a startup idea you want a second engineer on. My inbox is open.</p>
+            <div class="contact-links">
+                <a href="mailto:sameen.chand@usm.edu" class="contact-email" id="email-link">sameen.chand@usm.edu</a>
+                <a href="https://www.linkedin.com/in/sameenchand/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <a href="https://github.com/sameenchand" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <div class="colophon">
+                <span>© <span id="year">2026</span> Sameen Chand</span>
+                <span>Hand-written HTML, CSS and JavaScript. No framework, no trackers. <a href="https://github.com/sameenchand/sameenchand.github.io" target="_blank" rel="noopener">Source ↗</a></span>
+                <span>Set in Instrument Serif &amp; Geist · Press <kbd><span class="mod-key">⌘</span>K</kbd> to navigate</span>
+            </div>
         </div>
     </footer>
 
-    <script src="script.js" defer></script>
+    <!-- Section dock for phones -->
+    <nav class="dock" aria-label="Sections">
+        <a href="#now">Now</a>
+        <a href="#work">Work</a>
+        <a href="#research">Research</a>
+        <a href="#markets">Markets</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <!-- Command palette -->
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
+        <div class="palette-backdrop" data-close></div>
+        <div class="palette-panel">
+            <input class="palette-input" id="palette-input" type="text" placeholder="Jump to a section, project or action…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+            <ul class="palette-list" id="palette-list" role="listbox"></ul>
+            <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="main.js" defer></script>
 </body>
 </html>
