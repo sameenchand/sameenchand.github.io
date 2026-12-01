@@ -46,7 +46,7 @@
     }
     </script>
     <script type="speculationrules">
-    { "prerender": [{ "where": { "href_matches": "/blog-*" }, "eagerness": "moderate" }] }
+    { "prerender": [{ "where": { "or": [{ "href_matches": "/blog-*" }, { "href_matches": "/lab.html" }] }, "eagerness": "moderate" }] }
     </script>
 </head>
 <body>
@@ -345,7 +345,7 @@
                 <header class="section-head">
                     <span class="section-num">§ 03</span>
                     <h2>Markets &amp; quantitative work</h2>
-                    <p class="section-note">Risk maths and time series. No claim here to have beaten the market.</p>
+                    <p class="section-note">Risk maths and time series. No claim here to have beaten the market. <a href="lab.html" class="lab-link">Try the maths in the lab →</a></p>
                 </header>
 
                 <div class="quant-grid">
@@ -362,6 +362,7 @@
                         </ul>
                         <p class="caveat"><b>Limits.</b> Prices come from an unofficial Yahoo Finance endpoint. The portfolio is assumed to rebalance daily with no trading costs, and the bootstrap assumes the future resembles the sample window.</p>
                         <ul class="tags"><li>JavaScript</li><li>Node</li><li>Canvas</li><li>Zero dependencies</li></ul>
+                        <div class="links"><a href="lab.html" class="link-primary">Risk attribution in the lab →</a></div>
                     </article>
 
                     <article class="quant-card">
@@ -494,16 +495,16 @@
                 </header>
                 <ul class="writing-list">
                     <li>
-                        <a href="blog-mcp-playground.html">
-                            <span class="writing-date">Apr 2026</span>
-                            <span class="writing-title">Building the quality layer for MCP: MCP Playground &amp; mcpx</span>
+                        <a href="blog-defect-detection.html">
+                            <span class="writing-date">May 2026</span>
+                            <span class="writing-title">Detecting buggy code with ML: what I learned building a defect detector</span>
                             <span class="writing-arrow" aria-hidden="true">→</span>
                         </a>
                     </li>
                     <li>
-                        <a href="blog-defect-detection.html">
-                            <span class="writing-date">May 2026</span>
-                            <span class="writing-title">Detecting buggy code with ML: what I learned building a defect detector</span>
+                        <a href="blog-mcp-playground.html">
+                            <span class="writing-date">Apr 2026</span>
+                            <span class="writing-title">Building the quality layer for MCP: MCP Playground &amp; mcpx</span>
                             <span class="writing-arrow" aria-hidden="true">→</span>
                         </a>
                     </li>

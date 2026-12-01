@@ -211,6 +211,9 @@ const commands = [
     { group: 'Projects', label: 'Transcript verification', hint: '↗', run: open('https://github.com/sameenchand/MSBON'), keywords: 'nursing fraud' },
     { group: 'Projects', label: 'Stock Average Calculator — live', hint: '↗', run: open('https://stock-average-calculator-5mgs.onrender.com'), keywords: 'stocks finance' },
 
+    { group: 'Lab', label: 'Risk attribution', hint: 'fig. 1', run: nav('lab.html'), keywords: 'quant portfolio risk parity minimum volatility lab' },
+    { group: 'Lab', label: 'Monte Carlo vs Black–Scholes', hint: 'fig. 2', run: nav('lab.html#opt-title'), keywords: 'quant option pricing simulation lab' },
+
     { group: 'Writing', label: 'Building the quality layer for MCP', hint: 'post', run: nav('blog-mcp-playground.html') },
     { group: 'Writing', label: 'Detecting buggy code with ML',       hint: 'post', run: nav('blog-defect-detection.html'), keywords: 'codebert defect' },
     { group: 'Writing', label: 'Quick revision on Git and GitHub',   hint: 'post', run: nav('blog-git-github.html') },
