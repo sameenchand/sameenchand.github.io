@@ -448,6 +448,8 @@ const commands = [
         go('#about')();
         lick.click();
     } },
+    { group: 'Actions', label: 'Open résumé (PDF)', hint: '↗', keywords: 'resume cv', run: open('papers/sameen-chand-resume.pdf') },
+    { group: 'Actions', label: 'Spotify profile', hint: '↗', keywords: 'music listening', run: open('https://open.spotify.com/user/31nsaoxpc32bd52jfgqplbng2g44') },
     { group: 'Actions', label: 'GitHub profile',   hint: '↗', run: open('https://github.com/sameenchand') },
     { group: 'Actions', label: 'LinkedIn profile', hint: '↗', run: open('https://www.linkedin.com/in/sameenchand/') },
 ];

@@ -1390,6 +1390,7 @@ em { font-style: italic; }
     transition: color 0.15s, border-color 0.15s, transform 0.2s;
 }
 .rotation a:hover { color: var(--accent); border-color: currentColor; transform: rotate(-2deg); }
+.spotify { margin-top: 16px !important; font-size: 14.5px !important; }
 .lick { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 22px; }
 .lick .btn { gap: 10px; }
 .lick-note { flex: 1 1 220px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; color: var(--ink-3); }
