@@ -73,7 +73,7 @@ document.querySelectorAll('main section[id], footer[id]').forEach(s => sectionOb
 
 // ── Reveal on scroll ───────────────────────────────────────────────────────────
 const revealTargets = document.querySelectorAll(
-    '.section-head, .feature, .work-row, .paper, .quant-card, .ledger li, .split > div, .writing-list li, .about-grid > div'
+    '.section-head, .desk li, .feature, .work-row, .paper, .quant-card, .ledger li, .split > div, .writing-list li, .about-grid > div'
 );
 const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -275,6 +275,7 @@ const open = url  => () => window.open(url, '_blank', 'noopener');
 const nav  = url  => () => { window.location.href = url; };
 
 const commands = [
+    { group: 'Sections', label: 'On the desk — current work', hint: '§ 00', run: go('#now'), keywords: 'now current working' },
     { group: 'Sections', label: 'Selected work',  hint: '§ 01', run: go('#work') },
     { group: 'Sections', label: 'Research',       hint: '§ 02', run: go('#research'), keywords: 'papers posters' },
     { group: 'Sections', label: 'Markets & quantitative work', hint: '§ 03', run: go('#markets'), keywords: 'quant finance stocks risk' },
@@ -295,6 +296,8 @@ const commands = [
     { group: 'Lab', label: 'Risk attribution', hint: 'fig. 1', run: nav('lab.html'), keywords: 'quant portfolio risk parity minimum volatility lab' },
     { group: 'Lab', label: 'Efficient frontier', hint: 'fig. 2', run: nav('lab.html#plane-title'), keywords: 'quant markowitz mean variance risk return lab' },
     { group: 'Lab', label: 'Monte Carlo vs Black–Scholes', hint: 'fig. 3', run: nav('lab.html#opt-title'), keywords: 'quant option pricing simulation lab' },
+
+    { group: 'Research', label: 'Micromobility poster (PDF)', hint: '↗', run: open('papers/micromobility-poster.pdf'), keywords: 'reu alabama yolo' },
 
     { group: 'Writing', label: 'Building the quality layer for MCP', hint: 'post', run: nav('blog-mcp-playground.html') },
     { group: 'Writing', label: 'Detecting buggy code with ML',       hint: 'post', run: nav('blog-defect-detection.html'), keywords: 'codebert defect' },

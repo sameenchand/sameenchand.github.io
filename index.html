@@ -134,6 +134,84 @@
             </div>
         </div>
 
+        <!-- Now -->
+        <section id="now" class="section now">
+            <div class="wrap">
+                <header class="section-head">
+                    <span class="section-num">§ 00</span>
+                    <h2>On the desk</h2>
+                    <p class="section-note">Everything running in parallel as of December 2026, alongside classes.</p>
+                </header>
+
+                <ol class="desk">
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Job</span>
+                        <div>
+                            <h3>EDT at the Institute for Advanced Analytics and Society</h3>
+                            <p>Software &amp; AI engineer since January. Agent sandboxes, multi-agent research workflows and MCP tool servers for a platform that tracks how NOAA data gets used.</p>
+                        </div>
+                        <a href="#work" class="desk-link">§ 01 · 02</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Job</span>
+                        <div>
+                            <h3>Applicant tracking at Employer Support Services</h3>
+                            <p>Part-time developer since August. Recruiter tools, job-board distribution and the public careers pages of the company's HR platform.</p>
+                        </div>
+                        <a href="#work" class="desk-link">§ 01 · 03</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Fellowship</span>
+                        <div>
+                            <h3>FaithfulMed, with Google, at Cornell Tech</h3>
+                            <p>Break Through Tech AI Studio project with five teammates: a multi-agent system that rewrites clinical reports in plain language and checks every sentence against the source.</p>
+                        </div>
+                        <a href="#research" class="desk-link">§ 02</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Fellowship</span>
+                        <div>
+                            <h3>DeepTrace at the Mississippi AI Innovation Hub</h3>
+                            <p>Deepfake detection for evidence review, with a three-person team. Now testing the detectors on footage they have never seen.</p>
+                        </div>
+                        <a href="#work" class="desk-link">§ 01 · 04</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Research</span>
+                        <div>
+                            <h3>"Update or Attack?"</h3>
+                            <p>Paper draft showing that RAG poisoning defenses cannot tell a real knowledge update from an attack. Adding more defenses and larger reader models to the results.</p>
+                        </div>
+                        <a href="#research" class="desk-link">§ 02</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Open source</span>
+                        <div>
+                            <h3>mcpx and the registry census</h3>
+                            <p>The census of 52,325 MCP servers is run and sits on a branch. Next is merging it into the linter and writing up the results.</p>
+                        </div>
+                        <a href="#work" class="desk-link">§ 01 · 01</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Own time</span>
+                        <div>
+                            <h3>Quant Research Terminal</h3>
+                            <p>A portfolio risk report on real prices: risk attribution, crash replays and a bootstrap outlook. The maths runs in the <a href="lab.html" class="lab-link">lab</a>.</p>
+                        </div>
+                        <a href="#markets" class="desk-link">§ 03</a>
+                    </li>
+                    <li>
+                        <span class="desk-kind"><i class="live" aria-hidden="true"></i>Own time</span>
+                        <div>
+                            <h3>Bug bounty</h3>
+                            <p>Authorized security testing on public programs, in scope and on my own test accounts. It started with a privilege-escalation report to Meta in 2021.</p>
+                        </div>
+                        <a href="#about" class="desk-link">§ 06</a>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
         <!-- Selected work -->
         <section id="work" class="section">
             <div class="wrap">
@@ -310,11 +388,15 @@
                         <div class="paper-head">
                             <span class="paper-kind">REU poster · University of Alabama · 2026</span>
                             <h3>An AI-powered system for real-time micromobility detection on a college campus</h3>
-                            <p>Turns existing campus traffic cameras into a 24/7 counter for scooters, bicycles and e-bikes, with helmet use. A six-class YOLO11s detector trained on seven merged public datasets, deduplicated by hash to prevent leakage, with a ByteTrack layer that keeps counts unique across occlusions and camera dropouts.</p>
+                            <p>Turns existing campus traffic cameras into a 24/7 counter for scooters, bicycles and e-bikes, with helmet use. A six-class YOLO11s detector trained on seven merged public datasets, deduplicated by hash to prevent leakage, with a ByteTrack layer that keeps counts unique across occlusions and camera dropouts. First author, with P. Pawar, A. Hudson, B. McManus, A. Yoder and D. Stavrinos.</p>
+                            <a class="poster-thumb" href="papers/micromobility-poster.pdf" target="_blank" rel="noopener">
+                                <img src="assets/micromobility-poster.jpg" width="1400" height="1050" loading="lazy" alt="Research poster: AI-Powered Real-Time Micromobility Detection on a College Campus">
+                                <span>Open the poster (PDF) ↗</span>
+                            </a>
                         </div>
                         <table class="mini">
                             <tbody>
-                                <tr><th scope="row">Training images after merging</th><td>~28,000</td></tr>
+                                <tr><th scope="row">Training images after merging</th><td>~27,000</td></tr>
                                 <tr><th scope="row">mAP@50, validation</th><td>0.86</td></tr>
                                 <tr><th scope="row">mAP@50, held-out test</th><td>0.74</td></tr>
                                 <tr><th scope="row">Recall on riders without helmets</th><td>0.56</td></tr>
@@ -352,12 +434,13 @@
                         <div class="paper-head">
                             <span class="paper-kind">Break Through Tech AI Studio · with Google · 2026</span>
                             <h3>FaithfulMed: rewriting clinical reports for patients without adding claims</h3>
-                            <p>A five-agent pipeline (extract, simplify, verify, refine, check readability) on Google's Agent Development Kit. I built the bounded verifier-to-refiner loop and the interactive demo that streams each agent's trace.</p>
+                            <p>A five-agent pipeline (extract, simplify, verify, refine, check readability) on Gemini and Google's Agent Development Kit, built by a team of six. I wrote the Refiner agent and its evaluation harness, wired the bounded verifier-to-refiner loop, adjudicated part of the gold annotations, and built the interactive demo that streams each agent's trace.</p>
                         </div>
                         <table class="mini">
                             <tbody>
                                 <tr><th scope="row">Agents in the pipeline</th><td>5</td></tr>
-                                <tr><th scope="row">Team project</th><td>Aug – Nov 2026</td></tr>
+                                <tr><th scope="row">Team</th><td>6 fellows</td></tr>
+                                <tr><th scope="row">Demo</th><td>FastAPI + React</td></tr>
                             </tbody>
                         </table>
                     </li>
@@ -588,13 +671,20 @@
                         <p>I got into security early, reporting a privilege-escalation bug to Meta in 2021, and that habit of looking for the failure case has stuck. It's also why I like quantitative work: a risk number is only useful if you know what it leaves out.</p>
                         <p>I like starting things too. I co-founded Clean-Slate and took it to the Hult Prize national stage, and I keep shipping small products to see which ones people use.</p>
 
-                        <h3 class="sub-head now-head">Now</h3>
-                        <ul class="now-list">
-                            <li>Finishing the "Update or Attack?" draft on RAG poisoning defenses</li>
-                            <li>Writing up the mcpx census of the MCP registry</li>
-                            <li>Validating DeepTrace's detectors on data they have never seen</li>
-                            <li>Building out the Quant Research Terminal</li>
+                        <h3 class="sub-head now-head">Off the clock</h3>
+                        <p class="offclock">Guitar solos, mostly. The rotation is classic rock and anything with a guitar line worth rewinding:</p>
+                        <ul class="rotation" aria-label="Artists in rotation">
+                            <li><a href="https://open.spotify.com/search/Pink%20Floyd" target="_blank" rel="noopener">Pink Floyd</a></li>
+                            <li><a href="https://open.spotify.com/search/David%20Gilmour" target="_blank" rel="noopener">David Gilmour</a></li>
+                            <li><a href="https://open.spotify.com/search/Guns%20N%27%20Roses" target="_blank" rel="noopener">Guns N' Roses</a></li>
+                            <li><a href="https://open.spotify.com/search/Eric%20Clapton" target="_blank" rel="noopener">Eric Clapton</a></li>
+                            <li><a href="https://open.spotify.com/search/The%20Beatles" target="_blank" rel="noopener">The Beatles</a></li>
+                            <li><a href="https://open.spotify.com/search/Radiohead" target="_blank" rel="noopener">Radiohead</a></li>
+                            <li><a href="https://open.spotify.com/search/Queen" target="_blank" rel="noopener">Queen</a></li>
+                            <li><a href="https://open.spotify.com/search/Metallica" target="_blank" rel="noopener">Metallica</a></li>
+                            <li><a href="https://open.spotify.com/search/Steve%20Lacy" target="_blank" rel="noopener">Steve Lacy</a></li>
                         </ul>
+                        <p class="offclock-note"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Also a camera: 35+ published stories as a photographer and videographer for a community newsroom in south Mississippi.</p>
                     </div>
                     <div class="about-facts">
                         <div class="fact-block">
