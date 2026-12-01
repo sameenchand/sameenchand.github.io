@@ -102,3 +102,51 @@ test('uncorrelated risk parity is inverse volatility', () => {
     const expected = [10, 5, 2.5].map(x => x / 17.5);
     w.forEach((x, i) => close(x, expected[i], 1e-6));
 });
+
+test('efficient frontier runs from minimum volatility to the highest-return asset', () => {
+    const vols = [0.16, 0.26, 0.07, 0.15, 0.60];
+    const mu = [0.07, 0.09, 0.035, 0.04, 0.15];
+    const cov = lab.covariance(vols,
+        [[1, 0.85, -0.10, 0.05, 0.35],
+         [0.85, 1, -0.05, 0.05, 0.40],
+         [-0.10, -0.05, 1, 0.25, 0],
+         [0.05, 0.05, 0.25, 1, 0.10],
+         [0.35, 0.40, 0, 0.10, 1]]);
+    const frontier = lab.efficientFrontier(cov, mu);
+    const minVol = lab.portfolioVol(lab.minVolWeights(cov), cov);
+
+    close(frontier[0].vol, minVol, 2e-4, 'left end');
+    close(frontier[frontier.length - 1].weights[4], 1, 1e-6, 'right end is all in the 15% asset');
+    for (let i = 1; i < frontier.length; i++) {
+        assert.ok(frontier[i].vol >= frontier[i - 1].vol - 1e-9, 'volatility rises along the frontier');
+        assert.ok(frontier[i].ret >= frontier[i - 1].ret - 1e-9, 'so does return');
+    }
+});
+
+test('no random long-only portfolio beats the frontier', () => {
+    const cov = lab.covariance([0.16, 0.26, 0.07], [[1, 0.85, -0.1], [0.85, 1, -0.05], [-0.1, -0.05, 1]]);
+    const mu = [0.07, 0.09, 0.035];
+    const frontier = lab.efficientFrontier(cov, mu, 200);
+    const uniform = lab.mulberry32(5);
+    for (let k = 0; k < 500; k++) {
+        const w = lab.randomWeights(3, uniform);
+        close(w.reduce((s, x) => s + x, 0), 1, 1e-12);
+        const vol = lab.portfolioVol(w, cov);
+        const ret = w.reduce((s, x, i) => s + x * mu[i], 0);
+        if (vol < frontier[0].vol) continue;
+        // the frontier is increasing, so its first point at or beyond this risk bounds what this risk can earn
+        const ceiling = frontier.find(pt => pt.vol >= vol) || frontier[frontier.length - 1];
+        assert.ok(ret <= ceiling.ret + 1e-6, `portfolio at ${vol} / ${ret} beats the frontier's ${ceiling.ret}`);
+    }
+});
+
+test('frontier interpolation hits the solved points and stays between neighbours', () => {
+    const cov = lab.covariance([0.16, 0.26, 0.07], [[1, 0.85, -0.1], [0.85, 1, -0.05], [-0.1, -0.05, 1]]);
+    const frontier = lab.efficientFrontier(cov, [0.07, 0.09, 0.035], 60);
+    close(lab.frontierReturnAt(frontier, frontier[20].vol), frontier[20].ret, 1e-12);
+    const mid = (frontier[20].vol + frontier[21].vol) / 2;
+    const value = lab.frontierReturnAt(frontier, mid);
+    assert.ok(value >= frontier[20].ret && value <= frontier[21].ret);
+    assert.equal(lab.frontierReturnAt(frontier, 0), frontier[0].ret);
+    assert.equal(lab.frontierReturnAt(frontier, 9), frontier[59].ret);
+});

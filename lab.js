@@ -1,4 +1,4 @@
-// Lab page: risk attribution and a Monte Carlo option pricer.
+// Lab page: risk attribution, the efficient frontier and a Monte Carlo option pricer.
 // The maths sits in LabMath as pure functions so test/lab.test.js can run it under node.
 
 const LabMath = (() => {
@@ -103,6 +103,48 @@ const LabMath = (() => {
         return w;
     }
 
+    // long-only mean-variance: maximise mu·w - (aversion / 2) wᵀΣw on the simplex
+    function meanVarianceWeights(cov, mu, aversion, iterations = 1500) {
+        const n = cov.length;
+        const bound = Math.max(...cov.map(row => row.reduce((s, x) => s + Math.abs(x), 0)));
+        const step = 1 / (aversion * bound);
+        let w = new Array(n).fill(1 / n);
+        for (let k = 0; k < iterations; k++) {
+            const risk = matVec(cov, w);
+            w = projectToSimplex(w.map((x, i) => x + step * (mu[i] - aversion * risk[i])));
+        }
+        return w;
+    }
+
+    // the frontier is traced by sweeping risk aversion from very high (minimum volatility)
+    // to very low (everything in the highest-return asset)
+    function efficientFrontier(cov, mu, points = 48) {
+        const frontier = [];
+        for (let k = 0; k < points; k++) {
+            const aversion = Math.pow(10, 3.5 - 4.5 * k / (points - 1));
+            const weights = meanVarianceWeights(cov, mu, aversion);
+            frontier.push({ weights, vol: portfolioVol(weights, cov), ret: dot(weights, mu) });
+        }
+        return frontier;
+    }
+
+    // frontier return at a given volatility, interpolated between the two nearest solves
+    function frontierReturnAt(frontier, vol) {
+        if (vol <= frontier[0].vol) return frontier[0].ret;
+        for (let i = 1; i < frontier.length; i++) {
+            const a = frontier[i - 1], b = frontier[i];
+            if (vol <= b.vol) return b.vol === a.vol ? b.ret : a.ret + (b.ret - a.ret) * (vol - a.vol) / (b.vol - a.vol);
+        }
+        return frontier[frontier.length - 1].ret;
+    }
+
+    // uniform draws from the simplex, for the cloud of feasible portfolios
+    function randomWeights(n, uniform) {
+        const raw = Array.from({ length: n }, () => -Math.log(1 - uniform()));
+        const total = raw.reduce((s, x) => s + x, 0);
+        return raw.map(x => x / total);
+    }
+
     // ── option pricing ──────────────────────────────────────────────────────
 
     function blackScholes({ spot, strike, rate, vol, years, type = 'call' }) {
@@ -152,6 +194,7 @@ const LabMath = (() => {
     return {
         mulberry32, normalSource, erf, normCdf,
         covariance, portfolioVol, riskShares, projectToSimplex, minVolWeights, riskParityWeights,
+        meanVarianceWeights, efficientFrontier, frontierReturnAt, randomWeights,
         blackScholes, monteCarlo,
     };
 })();
@@ -167,11 +210,11 @@ if (typeof document !== 'undefined') (() => {
     // Round, made-up inputs. They are in the right neighbourhood for each asset class
     // but they are not estimated from any price history.
     const ASSETS = [
-        { name: 'Broad equity', vol: 0.16 },
-        { name: 'Tech equity',  vol: 0.26 },
-        { name: 'Treasuries',   vol: 0.07 },
-        { name: 'Gold',         vol: 0.15 },
-        { name: 'Crypto',       vol: 0.60 },
+        { name: 'Broad equity', short: 'Equity', vol: 0.16, ret: 0.070 },
+        { name: 'Tech equity',  short: 'Tech',   vol: 0.26, ret: 0.090 },
+        { name: 'Treasuries',   short: 'Tsy',    vol: 0.07, ret: 0.035 },
+        { name: 'Gold',         short: 'Gold',   vol: 0.15, ret: 0.040 },
+        { name: 'Crypto',       short: 'Crypto', vol: 0.60, ret: 0.150 },
     ];
     const CORR = [
         [ 1.00,  0.85, -0.10, 0.05, 0.35],
@@ -182,6 +225,7 @@ if (typeof document !== 'undefined') (() => {
     ];
     const START = [40, 25, 20, 5, 10];
     const COV = LabMath.covariance(ASSETS.map(a => a.vol), CORR);
+    const MU = ASSETS.map(a => a.ret);
 
     const rowsEl = document.getElementById('risk-rows');
     if (rowsEl) {
@@ -192,7 +236,7 @@ if (typeof document !== 'undefined') (() => {
 
         rowsEl.innerHTML = ASSETS.map((a, i) => `
             <div class="risk-row">
-                <label class="risk-name" for="risk-w-${i}">${a.name}<small>σ ${pct(a.vol, 0)}</small></label>
+                <label class="risk-name" for="risk-w-${i}">${a.name}<small>σ ${pct(a.vol, 0)} · μ ${pct(a.ret, 1)}</small></label>
                 <input type="range" id="risk-w-${i}" min="0" max="100" step="0.1" value="${START[i]}">
                 <div class="risk-bars">
                     <div class="risk-bar"><span class="bar bar-capital"></span><output></output></div>
@@ -238,7 +282,121 @@ if (typeof document !== 'undefined') (() => {
             sentenceEl.textContent =
                 `${ASSETS[top].name} is ${pct(w[top], 0)} of the capital and ${pct(shares[top], 0)} of the risk. ` +
                 `Diversification takes volatility from ${pct(naive)} (the weighted average) down to ${pct(vol)}.`;
+            drawPlane(w);
         }
+
+        // ── fig. 2: the same weights on the risk/return plane ───────────────
+        const plane = document.getElementById('plane-chart');
+        const planeCtx = plane ? plane.getContext('2d') : null;
+        const frontier = LabMath.efficientFrontier(COV, MU, 120);
+        const cloud = (() => {
+            const uniform = LabMath.mulberry32(11);
+            return Array.from({ length: 700 }, () => {
+                const w = LabMath.randomWeights(ASSETS.length, uniform);
+                return { vol: LabMath.portfolioVol(w, COV), ret: w.reduce((s, x, i) => s + x * MU[i], 0) };
+            });
+        })();
+        let lastWeights = null;
+
+        function drawPlane(w) {
+            if (!planeCtx) return;
+            if (w) lastWeights = w; else w = lastWeights;
+            if (!w) return;
+
+            const dpr = window.devicePixelRatio || 1;
+            const width = plane.clientWidth;
+            const height = plane.clientHeight;
+            plane.width = Math.round(width * dpr);
+            plane.height = Math.round(height * dpr);
+            const ctx = planeCtx;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, width, height);
+
+            const ink = css('--ink'), faint = css('--ink-3'), rule = css('--rule'), accent = css('--accent'), paper = css('--paper');
+            const pad = { left: 46, right: 16, top: 14, bottom: 34 };
+            // crypto at 60% would squash everything else, so the axis stops short and says so
+            const maxVol = 0.40, maxRet = 0.16;
+            const x = v => pad.left + Math.min(v, maxVol) / maxVol * (width - pad.left - pad.right);
+            const y = r => height - pad.bottom - r / maxRet * (height - pad.top - pad.bottom);
+
+            ctx.font = '11px ' + css('--mono');
+            ctx.lineWidth = 1;
+            ctx.textBaseline = 'top';
+            ctx.textAlign = 'center';
+            for (let v = 0; v <= maxVol + 1e-9; v += 0.1) {
+                const gx = Math.round(x(v)) + 0.5;
+                ctx.strokeStyle = rule;
+                ctx.beginPath(); ctx.moveTo(gx, pad.top); ctx.lineTo(gx, height - pad.bottom); ctx.stroke();
+                ctx.fillStyle = faint;
+                ctx.fillText(pct(v, 0), gx, height - pad.bottom + 8);
+            }
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            for (let r = 0; r <= maxRet + 1e-9; r += 0.04) {
+                const gy = Math.round(y(r)) + 0.5;
+                ctx.strokeStyle = rule;
+                ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(width - pad.right, gy); ctx.stroke();
+                ctx.fillStyle = faint;
+                ctx.fillText(pct(r, 0), pad.left - 8, gy);
+            }
+
+            // feasible long-only portfolios
+            ctx.fillStyle = faint;
+            ctx.globalAlpha = 0.35;
+            cloud.forEach(pt => { if (pt.vol <= maxVol) ctx.fillRect(x(pt.vol) - 1, y(pt.ret) - 1, 2, 2); });
+            ctx.globalAlpha = 1;
+
+            // efficient frontier
+            ctx.strokeStyle = ink;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            let started = false;
+            frontier.forEach(pt => {
+                if (pt.vol > maxVol) return;
+                started ? ctx.lineTo(x(pt.vol), y(pt.ret)) : ctx.moveTo(x(pt.vol), y(pt.ret));
+                started = true;
+            });
+            ctx.stroke();
+
+            // single assets
+            ctx.lineWidth = 1;
+            ctx.textBaseline = 'middle';
+            ASSETS.forEach(a => {
+                const off = a.vol > maxVol;
+                const px = x(a.vol), py = y(a.ret);
+                ctx.strokeStyle = ink;
+                ctx.fillStyle = paper;
+                ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = faint;
+                ctx.textAlign = off ? 'right' : 'left';
+                ctx.fillText(off ? `${a.short} (σ ${pct(a.vol, 0)}) →` : a.short, px + (off ? -9 : 9), py);
+            });
+
+            // where the sliders are
+            const vol = LabMath.portfolioVol(w, COV);
+            const ret = w.reduce((s, v, i) => s + v * MU[i], 0);
+            ctx.fillStyle = accent;
+            ctx.beginPath(); ctx.arc(x(vol), y(ret), 6, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = paper;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // how much return the frontier offers at this level of risk
+            const best = { ret: LabMath.frontierReturnAt(frontier, vol) };
+            const gap = Math.max(best.ret - ret, 0);
+            const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+            set('plane-ret', pct(ret));
+            set('plane-vol', pct(vol));
+            set('plane-gap', gap < 0.0005 ? '≈ on the frontier' : pct(gap) + ' below');
+            set('plane-sentence', gap < 0.0005
+                ? `At ${pct(vol)} volatility this mix is within 0.05% of the frontier: under these assumptions almost no long-only portfolio earns more for the same risk.`
+                : `At ${pct(vol)} volatility the frontier offers ${pct(best.ret)} and this mix earns ${pct(ret)}. That gap only means something if the assumed returns are right.`);
+        }
+
+        window.addEventListener('resize', () => drawPlane());
+        new MutationObserver(() => drawPlane()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => drawPlane());
+        document.fonts?.ready.then(() => drawPlane());
 
         function load(w) {
             sliders.forEach((s, i) => { s.value = (w[i] * 100).toFixed(1); });
@@ -271,7 +429,7 @@ if (typeof document !== 'undefined') (() => {
         update();
     }
 
-    // ── fig. 2: Monte Carlo against the closed form ─────────────────────────
+    // ── fig. 3: Monte Carlo against the closed form ─────────────────────────
     const form = document.getElementById('opt-form');
     const canvas = document.getElementById('opt-chart');
     if (form && canvas) {

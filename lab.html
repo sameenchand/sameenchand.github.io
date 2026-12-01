@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lab - Sameen Chand</title>
-    <meta name="description" content="Two small instruments that run in the browser: where a portfolio&#39;s risk comes from, and a Monte Carlo option price checked against Black–Scholes.">
+    <meta name="description" content="Three small instruments that run in the browser: where a portfolio&#39;s risk comes from, the efficient frontier, and a Monte Carlo option price checked against Black–Scholes.">
     <link rel="canonical" href="https://sameenchand.com.np/lab.html">
     <meta property="og:title" content="Lab - Sameen Chand">
-    <meta property="og:description" content="Two small instruments that run in the browser: where a portfolio&#39;s risk comes from, and a Monte Carlo option price checked against Black–Scholes.">
+    <meta property="og:description" content="Three small instruments that run in the browser: where a portfolio&#39;s risk comes from, the efficient frontier, and a Monte Carlo option price checked against Black–Scholes.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sameenchand.com.np/lab.html">
     <meta property="og:image" content="https://sameenchand.com.np/assets/og.png">
@@ -62,7 +62,7 @@
 
             <header class="lab-head">
                 <span class="section-num">Lab</span>
-                <h1>Two small instruments.</h1>
+                <h1>Three small instruments.</h1>
                 <p>Some of the maths from the markets section, running in your browser so you can push on it. The inputs are made up and say so. Nothing here is market data or advice.</p>
             </header>
 
@@ -115,10 +115,53 @@
                 </div>
             </section>
 
+            <!-- Risk/return plane -->
+            <section class="lab-fig" aria-labelledby="plane-title">
+                <header class="lab-fig-head">
+                    <span class="paper-kind">Fig. 2</span>
+                    <h2 id="plane-title">The same mix on the risk/return plane</h2>
+                    <p>The red dot is whatever the sliders in fig. 1 say. The line is the efficient frontier: the most return a long-only portfolio can expect at each level of risk, if you believe the inputs.</p>
+                </header>
+
+                <div class="lab-panel">
+                    <figure class="plane-figure">
+                        <canvas id="plane-chart" role="img" aria-label="Expected return against volatility: a cloud of 700 random long-only portfolios, the efficient frontier above them, the five single assets, and the current mix as a red dot"></canvas>
+                        <figcaption>Expected return (vertical) against volatility (horizontal). Grey: 700 random long-only mixes. Line: efficient frontier. Circles: single assets. Red: the mix in fig. 1.</figcaption>
+                    </figure>
+                </div>
+
+                <dl class="lab-stats">
+                    <div><dt>Expected return</dt><dd id="plane-ret">–</dd></div>
+                    <div><dt>Volatility</dt><dd id="plane-vol">–</dd></div>
+                    <div><dt>Against the frontier</dt><dd id="plane-gap">–</dd></div>
+                </dl>
+                <p class="lab-reading" id="plane-sentence" aria-live="polite"></p>
+
+                <div class="lab-notes">
+                    <div>
+                        <h3>Method</h3>
+                        <ul class="method">
+                            <li><b>Objective</b><span class="formula">max μᵀw − (λ/2)·wᵀΣw</span></li>
+                            <li><b>Constraint</b><span>Weights are non-negative and sum to one, so no shorting and no leverage</span></li>
+                            <li><b>Frontier</b><span>120 solves, sweeping risk aversion λ across four and a half orders of magnitude</span></li>
+                        </ul>
+                        <p class="caveat"><b>Limits.</b> The expected returns (μ under each name in fig. 1) are assumptions, and they are the input nobody can measure well. Small changes in μ move the frontier portfolios a long way, which is why minimum volatility and risk parity, which need no μ at all, are used in practice.</p>
+                    </div>
+                    <div>
+                        <h3>Things to try</h3>
+                        <ul class="lab-try">
+                            <li>Load minimum volatility in fig. 1. The dot goes to the left tip of the line.</li>
+                            <li>Load risk parity. It sits inside the cloud, below the line: it gives up expected return for balance.</li>
+                            <li>Push crypto up. The dot slides right much faster than it climbs.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
             <!-- Option pricing -->
             <section class="lab-fig" aria-labelledby="opt-title">
                 <header class="lab-fig-head">
-                    <span class="paper-kind">Fig. 2</span>
+                    <span class="paper-kind">Fig. 3</span>
                     <h2 id="opt-title">Monte Carlo against the closed form</h2>
                     <p>Price a European option by simulation and compare it with Black–Scholes, where the answer is known exactly. It is the cheapest honest test of a simulator.</p>
                 </header>
@@ -186,7 +229,7 @@
 
             <p class="lab-source">
                 Source: <a href="https://github.com/sameenchand/sameenchand.github.io/blob/main/lab.js" target="_blank" rel="noopener">lab.js</a>,
-                with <a href="https://github.com/sameenchand/sameenchand.github.io/blob/main/test/lab.test.js" target="_blank" rel="noopener">13 tests</a> against closed-form answers (<code>node --test test/</code>).
+                with <a href="https://github.com/sameenchand/sameenchand.github.io/blob/main/test/lab.test.js" target="_blank" rel="noopener">16 tests</a> against closed-form answers (<code>node --test test/</code>).
                 The full version of fig. 1, on real prices, is the Quant Research Terminal described on the <a href="index.html#markets">home page</a>.
             </p>
 
