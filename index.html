@@ -37,7 +37,10 @@
         "jobTitle": "Software & AI Engineer",
         "description": "Computer science senior at the University of Southern Mississippi building agent platforms, MCP developer tools and applied ML research.",
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Southern Mississippi" },
-        "worksFor": { "@type": "Organization", "name": "Institute for Advanced Analytics and Society" },
+        "worksFor": [
+            { "@type": "Organization", "name": "Institute for Advanced Analytics and Society" },
+            { "@type": "Organization", "name": "Employer Support Services" }
+        ],
         "sameAs": [
             "https://github.com/sameenchand",
             "https://www.linkedin.com/in/sameenchand/",
@@ -85,7 +88,7 @@
             <div class="wrap">
                 <div class="hero-meta">
                     <span>Sameen Chand · Software &amp; AI Engineer</span>
-                    <span>B.S. Computer Science · USM · Class of 2027</span>
+                    <span>B.S. Computer Science · Minor in Information Security · USM '27</span>
                 </div>
 
                 <h1 class="hero-title">
@@ -94,7 +97,7 @@
 
                 <div class="hero-grid">
                     <p class="hero-lede">
-                        I'm a computer science senior with a 4.0 GPA, a software &amp; AI engineer at the Institute for Advanced Analytics and Society, and an AI/ML Fellow at Cornell Tech. I ship agent platforms, open-source tooling for the Model Context Protocol, and ML research that reports its failure cases next to its results.
+                        I'm a computer science senior with a 4.0 GPA, a software &amp; AI engineer at the Institute for Advanced Analytics and Society, a part-time developer at Employer Support Services, and an AI/ML Fellow at Cornell Tech. I ship agent platforms, open-source tooling for the Model Context Protocol, and ML research that reports its failure cases next to its results.
                     </p>
                     <div class="hero-side">
                         <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to Summer 2027 internships and new-grad roles in software, AI and quantitative research</p>
@@ -180,7 +183,7 @@
                             <h3>EDT — Environmental Data Intelligence</h3>
                             <p>Production research platform that measures how NOAA environmental data products get used downstream. I work on the secure remote sandboxes that run coding agents against large datasets, the multi-agent research workflows, a shared publication library and the MCP tool servers that plug into NOAA's data assembly hubs.</p>
                             <dl class="evidence">
-                                <div><dt>Result</dt><dd>Live and in use. 370+ of my commits in the monorepo across agents, sandboxing and tooling.</dd></div>
+                                <div><dt>Result</dt><dd>Live and in use. 400+ of my commits on the main branch and 69 merged pull requests since February 2026, across agents, sandboxing and tooling.</dd></div>
                                 <div><dt>Limit</dt><dd>Employer codebase, so the source is private.</dd></div>
                             </dl>
                             <ul class="tags"><li>Multi-agent</li><li>MCP</li><li>Sandboxing</li><li>Cloud Run</li></ul>
@@ -191,10 +194,25 @@
                         </div>
                     </li>
                     <li class="work-row">
-                        <div class="work-index">03 — Forensic ML</div>
+                        <div class="work-index">03 — HR software</div>
+                        <div class="work-body">
+                            <h3>Applicant Tracking System at ESS</h3>
+                            <p>Part-time developer at Employer Support Services, an HR and payroll services company. I build the recruiting side of its platform: the recruiter dashboard and applicant pipeline, job-board distribution, the public careers and application pages, interview scheduling, and the hand-off of a hire into payroll.</p>
+                            <dl class="evidence">
+                                <div><dt>Result</dt><dd>About 200 commits and 25 merged pull requests since August 2026, from database models and API routes through to the React screens and their tests.</dd></div>
+                                <div><dt>Limit</dt><dd>Employer codebase under a confidentiality agreement, so there is no source, screenshot or usage number to show.</dd></div>
+                            </dl>
+                            <ul class="tags"><li>TypeScript</li><li>Node</li><li>React</li><li>Sequelize</li><li>AWS</li></ul>
+                        </div>
+                        <div class="links">
+                            <span class="org">ESS · 2026 — now</span>
+                        </div>
+                    </li>
+                    <li class="work-row">
+                        <div class="work-index">04 — Forensic ML</div>
                         <div class="work-body">
                             <h3>DeepTrace — Deepfake Detection for Evidence Review</h3>
-                            <p>Audio and video deepfake detection built with a three-person team through the Mississippi AI Innovation Hub. Uploads are fingerprinted with SHA-256 and every step lands in an append-only audit log. Detectors are frozen foundation encoders (CLIP ViT-L/14 for faces, wav2vec2 XLS-R for speech) with a small trained classifier on top, and each report carries the known error rate with a 95% confidence interval.</p>
+                            <p>Audio and video deepfake detection built with a three-person team through the Mississippi AI Innovation Hub. Uploads are fingerprinted with SHA-256 and every step lands in an append-only audit log. Detectors are frozen foundation encoders (CLIP ViT-L/14 for faces, wav2vec2 XLS-R for speech) with a small trained classifier on top, and each report carries the known error rate with a 95% confidence interval. My part is the web dashboard, the accuracy testing and the report logic.</p>
                             <dl class="evidence">
                                 <div><dt>Result</dt><dd>99.5% accuracy at a 0.27% false-positive rate on ASVspoof 2019 LA (71,237 clips).</dd></div>
                                 <div><dt>Limit</dt><dd>Accuracy drops on datasets it never trained on, mostly as false positives on real footage. Every report states that known error rate instead of hiding it.</dd></div>
@@ -206,7 +224,7 @@
                         </div>
                     </li>
                     <li class="work-row">
-                        <div class="work-index">04 — Hackathon</div>
+                        <div class="work-index">05 — Hackathon</div>
                         <div class="work-body">
                             <h3>DarkWater — Finding Vessels That Go Dark</h3>
                             <p>Screens public ship-tracking (AIS) data from the Gulf of Mexico for vessels that switch off their transmitters, fake their position, clone an identity or meet at sea. Seven detectors feed an explainable 0–100 risk score, and the console replays traffic and drafts an analyst brief for each vessel.</p>
@@ -221,7 +239,7 @@
                         </div>
                     </li>
                     <li class="work-row">
-                        <div class="work-index">05 — Hackathon</div>
+                        <div class="work-index">06 — Hackathon</div>
                         <div class="work-body">
                             <h3>Portsight — Fog Early Warning for Gulf Ports</h3>
                             <p>Dense fog shuts down ship movements in the Mississippi Sound with little notice. Portsight is a forecasting pipeline and a pilot-facing app that warns hours ahead, built with a team for the Hatchathon finale.</p>
@@ -237,7 +255,7 @@
                         </div>
                     </li>
                     <li class="work-row">
-                        <div class="work-index">06 — Civic AI</div>
+                        <div class="work-index">07 — Civic AI</div>
                         <div class="work-body">
                             <h3>Fraud-Sensitive Transcript Verification</h3>
                             <p>Proof of concept for the Mississippi Board of Nursing, built with Mississippi ITS, AWS and the Mississippi AI Network. Classification pipelines flag anomalies in submitted academic credentials so reviewers look at the risky ones first.</p>
@@ -249,7 +267,7 @@
                         </div>
                     </li>
                     <li class="work-row">
-                        <div class="work-index">07 — Startup</div>
+                        <div class="work-index">08 — Startup</div>
                         <div class="work-body">
                             <h3>Clean-Slate — Legal Tech for Expungement</h3>
                             <p>A "TurboTax for expungement": checks whether a criminal record can be cleared under state rules and generates the court paperwork. Co-founded; won $1,000 at Hult Prize at USM and advanced to the national stage, plus $500 at the USM Hatchery Checkpoint Pitch.</p>
@@ -398,6 +416,26 @@
                             <a href="https://github.com/sameenchand/stock-average-tool" target="_blank" rel="noopener">GitHub</a>
                         </div>
                     </article>
+
+                    <article class="quant-card">
+                        <span class="paper-kind">C++ · 2025</span>
+                        <h3>Market Metrics</h3>
+                        <p>Console analyser for daily stock data. Records live in a hand-written AVL tree, so inserts and lookups stay logarithmic, with moving averages, volatility and a trade simulator that charges commission.</p>
+                        <p class="caveat"><b>Limit.</b> A data-structures project. It describes prices; it does not test a strategy.</p>
+                        <div class="links">
+                            <a href="https://github.com/sameenchand/Market-Metrics" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </article>
+
+                    <article class="quant-card quant-wide">
+                        <span class="paper-kind">Flask · 2025</span>
+                        <h3>Equity DD</h3>
+                        <p>Due-diligence checklist for retail investors: 30+ items in six categories, fundamentals pulled from Yahoo Finance, automatic red-flag detection and a PDF report. The 0–100 score shows its own breakdown, and a critical red flag caps it at 60.</p>
+                        <p class="caveat"><b>Limit.</b> The score is a weighting I chose, not a model fitted to outcomes. It organises research and does not predict returns.</p>
+                        <div class="links">
+                            <a href="https://github.com/sameenchand/Equity-DD" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -411,6 +449,14 @@
                 </header>
 
                 <ol class="ledger">
+                    <li>
+                        <span class="ledger-date">Aug 2026 — now</span>
+                        <div>
+                            <h3>Junior Software Developer</h3>
+                            <p class="ledger-org">Employer Support Services · Part-time · Remote</p>
+                            <p>Full-lifecycle development on the company's HR platform, mostly its applicant tracking system: recruiter tools, job-board distribution, public careers pages and the tests around them.</p>
+                        </div>
+                    </li>
                     <li>
                         <span class="ledger-date">Jan 2026 — now</span>
                         <div>
@@ -488,6 +534,7 @@
                             <li><b>CSCE Ambassador</b><span>School of Computing Sciences &amp; Computer Engineering, USM · 2026 — now</span></li>
                             <li><b>Executive</b><span>Google Developer Group, USM · RoboSoccer Tournament and DevFest · 2025</span></li>
                             <li><b>International Student Ambassador &amp; Mentor</b><span>USM ISSS · 2024 — 2025</span></li>
+                            <li><b>Photographer &amp; Videographer</b><span>Roy Howard Community Journalism Center · 35+ published stories across south Mississippi · 2025 — 2026</span></li>
                         </ul>
                     </div>
                 </div>
@@ -552,7 +599,7 @@
                     <div class="about-facts">
                         <div class="fact-block">
                             <h3 class="sub-head">Education</h3>
-                            <p><b>B.S. Computer Science, GPA 4.0</b><br>University of Southern Mississippi · 2024 — 2027</p>
+                            <p><b>B.S. Computer Science, GPA 4.0</b><br>Minor in Information Security<br>University of Southern Mississippi · 2024 — 2027</p>
                             <p><b>AI/ML Fellow</b><br>Break Through Tech, Cornell Tech · 2026 — 2027</p>
                         </div>
                         <div class="fact-block">

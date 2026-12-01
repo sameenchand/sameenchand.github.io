@@ -693,6 +693,7 @@ em { font-style: italic; }
     border-bottom: 1px solid var(--rule);
 }
 .quant-lead { grid-column: 1 / -1; }
+.quant-wide { grid-column: span 2; }
 .quant-card h3 {
     font-family: var(--serif);
     font-weight: 400;
@@ -1263,6 +1264,7 @@ em { font-style: italic; }
     .hero-grid, .feature, .about-grid, .paper { grid-template-columns: minmax(0, 1fr); }
     .mini { margin-top: 0; }
     .quant-grid { grid-template-columns: minmax(0, 1fr); }
+    .quant-wide { grid-column: auto; }
     .method { grid-template-columns: minmax(0, 1fr); }
     .terminal { transform: none; max-width: 520px; }
     .work-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }

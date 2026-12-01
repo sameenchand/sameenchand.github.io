@@ -288,6 +288,8 @@ const commands = [
     { group: 'Projects', label: 'EDT platform — live',     hint: '↗', run: open('https://edtra.aquaview.org/'), keywords: 'noaa iaas agents' },
     { group: 'Projects', label: 'Portsight — live',        hint: '↗', run: open('https://portsight-sandy.vercel.app'), keywords: 'fog ports hatchathon' },
     { group: 'Projects', label: 'Transcript verification', hint: '↗', run: open('https://github.com/sameenchand/MSBON'), keywords: 'nursing fraud' },
+    { group: 'Projects', label: 'Market Metrics — C++',    hint: '↗', run: open('https://github.com/sameenchand/Market-Metrics'), keywords: 'stocks avl tree finance' },
+    { group: 'Projects', label: 'Equity DD',               hint: '↗', run: open('https://github.com/sameenchand/Equity-DD'), keywords: 'stocks due diligence finance' },
     { group: 'Projects', label: 'Stock Average Calculator — live', hint: '↗', run: open('https://stock-average-calculator-5mgs.onrender.com'), keywords: 'stocks finance' },
 
     { group: 'Lab', label: 'Risk attribution', hint: 'fig. 1', run: nav('lab.html'), keywords: 'quant portfolio risk parity minimum volatility lab' },
