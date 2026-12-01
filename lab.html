@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab - Sameen Chand</title>
+    <meta name="description" content="Two small instruments that run in the browser: where a portfolio&#39;s risk comes from, and a Monte Carlo option price checked against Black–Scholes.">
+    <link rel="canonical" href="https://sameenchand.com.np/lab.html">
+    <meta property="og:title" content="Lab - Sameen Chand">
+    <meta property="og:description" content="Two small instruments that run in the browser: where a portfolio&#39;s risk comes from, and a Monte Carlo option price checked against Black–Scholes.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sameenchand.com.np/lab.html">
+    <meta property="og:image" content="https://sameenchand.com.np/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#11100e" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d4361c'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
+    <script>
+        // Apply saved theme before paint to avoid a flash
+        try {
+            const t = localStorage.getItem('theme');
+            if (t) document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+</head>
+<body>
+
+    <a class="skip-link" href="#lab">Skip to content</a>
+
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <a href="index.html" class="wordmark">Sameen Chand</a>
+            <nav class="masthead-nav" aria-label="Sections">
+                <a href="index.html#work">Work</a>
+                <a href="index.html#research">Research</a>
+                <a href="index.html#markets" class="active">Markets</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#writing">Writing</a>
+                <a href="index.html#about">About</a>
+            </nav>
+            <div class="masthead-tools">
+                <button class="kbd-btn" id="palette-open" type="button" aria-haspopup="dialog" aria-controls="palette">
+                    <span class="kbd-btn-label">Menu</span>
+                    <kbd class="kbd-hint"><span class="mod-key">⌘</span>K</kbd>
+                </button>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="lab" class="lab">
+        <div class="wrap">
+
+            <a href="index.html#markets" class="back-link"><span aria-hidden="true">←</span> Markets &amp; quantitative work</a>
+
+            <header class="lab-head">
+                <span class="section-num">Lab</span>
+                <h1>Two small instruments.</h1>
+                <p>Some of the maths from the markets section, running in your browser so you can push on it. The inputs are made up and say so. Nothing here is market data or advice.</p>
+            </header>
+
+            <!-- Risk attribution -->
+            <section class="lab-fig" aria-labelledby="risk-title">
+                <header class="lab-fig-head">
+                    <span class="paper-kind">Fig. 1</span>
+                    <h2 id="risk-title">Where the risk comes from</h2>
+                    <p>A holding's share of the money and its share of the risk are different numbers. Move the weights and watch them come apart.</p>
+                </header>
+
+                <div class="lab-panel">
+                    <div class="risk-legend" aria-hidden="true">
+                        <span><i class="swatch swatch-capital"></i>Share of capital</span>
+                        <span><i class="swatch swatch-risk"></i>Share of risk</span>
+                    </div>
+                    <div id="risk-rows" class="risk-rows"></div>
+
+                    <div class="lab-actions">
+                        <span class="lab-actions-label">Load</span>
+                        <button class="text-btn" type="button" data-preset="start">Starting mix</button>
+                        <button class="text-btn" type="button" data-preset="equal">Equal weight</button>
+                        <button class="text-btn" type="button" data-preset="minvol">Minimum volatility</button>
+                        <button class="text-btn" type="button" data-preset="parity">Risk parity</button>
+                    </div>
+                </div>
+
+                <dl class="lab-stats">
+                    <div><dt>Portfolio volatility</dt><dd id="risk-vol">–</dd></div>
+                    <div><dt>Weighted-average volatility</dt><dd id="risk-naive">–</dd></div>
+                    <div><dt>Largest source of risk</dt><dd id="risk-top">–</dd></div>
+                </dl>
+                <p class="lab-reading" id="risk-sentence" aria-live="polite"></p>
+
+                <div class="lab-notes">
+                    <div>
+                        <h3>Method</h3>
+                        <ul class="method">
+                            <li><b>Risk share</b><span class="formula">w<sub>i</sub>(Σw)<sub>i</sub> / wᵀΣw</span></li>
+                            <li><b>Minimum volatility</b><span>Long-only, by projected gradient descent onto the simplex</span></li>
+                            <li><b>Risk parity</b><span>Weights at which every holding supplies the same share of variance</span></li>
+                        </ul>
+                        <p class="caveat"><b>Limits.</b> One fixed covariance matrix, so no estimation error, no fat tails and no correlations that jump in a crash. Minimum volatility ignores expected return completely, which is why it piles into Treasuries.</p>
+                    </div>
+                    <details class="lab-inputs" open>
+                        <summary>Assumed correlations</summary>
+                        <table class="corr" id="risk-corr"></table>
+                        <p>Round numbers chosen to be plausible for each asset class. They are not estimated from price history.</p>
+                    </details>
+                </div>
+            </section>
+
+            <!-- Option pricing -->
+            <section class="lab-fig" aria-labelledby="opt-title">
+                <header class="lab-fig-head">
+                    <span class="paper-kind">Fig. 2</span>
+                    <h2 id="opt-title">Monte Carlo against the closed form</h2>
+                    <p>Price a European option by simulation and compare it with Black–Scholes, where the answer is known exactly. It is the cheapest honest test of a simulator.</p>
+                </header>
+
+                <div class="lab-panel opt">
+                    <form id="opt-form" class="opt-form" novalidate>
+                        <label>Spot<input name="spot" type="number" value="100" min="0.01" step="any" inputmode="decimal"></label>
+                        <label>Strike<input name="strike" type="number" value="105" min="0.01" step="any" inputmode="decimal"></label>
+                        <label>Volatility %<input name="vol" type="number" value="20" min="0.1" step="any" inputmode="decimal"></label>
+                        <label>Rate %<input name="rate" type="number" value="4" step="any" inputmode="decimal"></label>
+                        <label>Years<input name="years" type="number" value="1" min="0.01" step="any" inputmode="decimal"></label>
+                        <label>Samples
+                            <select name="samples">
+                                <option value="1000">1,000</option>
+                                <option value="10000">10,000</option>
+                                <option value="100000" selected>100,000</option>
+                                <option value="1000000">1,000,000</option>
+                            </select>
+                        </label>
+                        <fieldset class="opt-toggle">
+                            <legend>Type</legend>
+                            <label><input type="radio" name="type" value="call" checked> Call</label>
+                            <label><input type="radio" name="type" value="put"> Put</label>
+                        </fieldset>
+                        <label class="opt-check"><input type="checkbox" name="antithetic"> Antithetic pairs</label>
+                    </form>
+
+                    <figure class="opt-figure">
+                        <canvas id="opt-chart" role="img" aria-label="Running Monte Carlo estimate with its 95 percent band, converging on the Black–Scholes price as the sample count grows"></canvas>
+                        <figcaption>
+                            <span>Running estimate and 95% band against sample count (log scale). Dashed line: closed form. Seed <b id="opt-seed">1</b>.</span>
+                            <button class="text-btn" id="opt-reseed" type="button">Reseed</button>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <dl class="lab-stats">
+                    <div><dt>Black–Scholes</dt><dd id="opt-exact">–</dd></div>
+                    <div><dt>Monte Carlo</dt><dd><span id="opt-mc">–</span> <small id="opt-se"></small></dd></div>
+                    <div><dt>Difference</dt><dd id="opt-err">–</dd></div>
+                    <div><dt>Delta</dt><dd id="opt-delta">–</dd></div>
+                </dl>
+                <p class="lab-reading" id="opt-note" aria-live="polite"></p>
+
+                <div class="lab-notes">
+                    <div>
+                        <h3>Method</h3>
+                        <ul class="method">
+                            <li><b>Terminal price</b><span class="formula">S<sub>T</sub> = S·exp((r − σ²/2)T + σ√T·z)</span></li>
+                            <li><b>Error</b><span>Falls as 1/√n, so ten times the accuracy costs a hundred times the samples</span></li>
+                            <li><b>Antithetic pairs</b><span>Each sample averages the payoff at z and −z, which cancels part of the noise</span></li>
+                        </ul>
+                        <p class="caveat"><b>Limits.</b> Constant volatility and rate, no dividends, European exercise only. Real option prices show a volatility smile that this model cannot produce. The simulation is here to be checked, not because this payoff needs one.</p>
+                    </div>
+                    <div>
+                        <h3>Things to try</h3>
+                        <ul class="lab-try">
+                            <li>Drop to 1,000 samples and reseed a few times. The estimate moves around, but the band should still cover the dashed line about 19 times in 20.</li>
+                            <li>Tick antithetic pairs. The band narrows without adding samples.</li>
+                            <li>Set the strike to 160. Few paths finish in the money, so the error is large next to the price.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <p class="lab-source">
+                Source: <a href="https://github.com/sameenchand/sameenchand.github.io/blob/main/lab.js" target="_blank" rel="noopener">lab.js</a>,
+                with <a href="https://github.com/sameenchand/sameenchand.github.io/blob/main/test/lab.test.js" target="_blank" rel="noopener">13 tests</a> against closed-form answers (<code>node --test test/</code>).
+                The full version of fig. 1, on real prices, is the Quant Research Terminal described on the <a href="index.html#markets">home page</a>.
+            </p>
+
+        </div>
+    </main>
+
+    <footer class="post-foot">
+        <div class="wrap post-foot-inner">
+            <span>© <span id="year">2026</span> Sameen Chand</span>
+            <span class="post-foot-links">
+                <a href="index.html">Home</a>
+                <a href="mailto:sameen.chand@usm.edu" id="email-link">Email</a>
+                <a href="https://github.com/sameenchand" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/sameenchand/" target="_blank" rel="noopener">LinkedIn</a>
+            </span>
+        </div>
+    </footer>
+
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
+        <div class="palette-backdrop" data-close></div>
+        <div class="palette-panel">
+            <input class="palette-input" id="palette-input" type="text" placeholder="Jump to a section, project or action…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+            <ul class="palette-list" id="palette-list" role="listbox"></ul>
+            <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="main.js" defer></script>
+    <script src="lab.js" defer></script>
+</body>
+</html>
