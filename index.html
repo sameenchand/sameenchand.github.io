@@ -107,21 +107,29 @@
                 </div>
 
                 <dl class="figures">
-                    <div><dt>GPA, full-tuition scholar</dt><dd>4.0</dd></div>
-                    <div><dt>MCP servers audited in a registry-wide census</dt><dd>52,325</dd></div>
-                    <div><dt>ship-tracking reports screened in under 10 s</dt><dd>9.2M</dd></div>
+                    <div><dt>GPA, full-tuition scholar</dt><dd data-count="4" data-decimals="1">4.0</dd></div>
+                    <div><dt>MCP servers audited in a registry-wide census</dt><dd data-count="52325">52,325</dd></div>
+                    <div><dt>ship-tracking reports screened in under 10 s</dt><dd data-count="9.2" data-decimals="1" data-suffix="M">9.2M</dd></div>
                     <div><dt>AI4ALL research symposium, technical depth</dt><dd>1st</dd></div>
                 </dl>
 
                 <figure class="sim">
                     <canvas id="sim" width="1200" height="260" role="img" aria-label="Decorative chart of simulated random-walk price paths"></canvas>
                     <figcaption>
-                        <span>Fig. 0 — <span id="sim-n">32</span> simulated paths of geometric Brownian motion, one year of daily steps. μ = 7%, σ = 18%, seed <span id="sim-seed">7</span>. Not market data.</span>
+                        <span>Fig. 0 — <span id="sim-n">32</span> simulated paths of geometric Brownian motion, one year of daily steps. μ = 7%, σ = 18%, seed <span id="sim-seed">7</span>. Not market data. <span id="sim-readout" class="sim-readout" aria-hidden="true"></span></span>
                         <button type="button" id="sim-reseed" class="text-btn">Reseed ↻</button>
                     </figcaption>
                 </figure>
             </div>
         </section>
+
+        <!-- Tape: the numbers from the page below, on one line -->
+        <div class="tape" aria-label="Headline numbers from the projects below">
+            <div class="tape-track">
+                <ul><li><b>mcpx census</b>52,325 servers contacted</li><li><b>mcpx census</b>44% grade A · 25% grade F</li><li><b>DeepTrace</b>99.5% on ASVspoof 2019 LA</li><li><b>DarkWater</b>9.2M position reports in under 10 s</li><li><b>Portsight</b>26 of 31 fog nights warned</li><li><b>Update or Attack?</b>148 changed facts · 5 defenses</li><li><b>REU detector</b>mAP@50 0.86 validation · 0.74 held-out</li><li><b>Defect detection</b>27,318 functions · 0.65 accuracy</li><li><b>Quant terminal</b>12 tests against closed forms</li><li><b>GPA</b>4.0</li></ul>
+                <ul aria-hidden="true"><li><b>mcpx census</b>52,325 servers contacted</li><li><b>mcpx census</b>44% grade A · 25% grade F</li><li><b>DeepTrace</b>99.5% on ASVspoof 2019 LA</li><li><b>DarkWater</b>9.2M position reports in under 10 s</li><li><b>Portsight</b>26 of 31 fog nights warned</li><li><b>Update or Attack?</b>148 changed facts · 5 defenses</li><li><b>REU detector</b>mAP@50 0.86 validation · 0.74 held-out</li><li><b>Defect detection</b>27,318 functions · 0.65 accuracy</li><li><b>Quant terminal</b>12 tests against closed forms</li><li><b>GPA</b>4.0</li></ul>
+            </div>
+        </div>
 
         <!-- Selected work -->
         <section id="work" class="section">

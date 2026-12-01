@@ -26,10 +26,32 @@ function currentTheme() {
         || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 }
 
-function toggleTheme() {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+function applyTheme(next) {
     root.dataset.theme = next;
     try { localStorage.setItem('theme', next); } catch (e) {}
+}
+
+// where supported, the new theme wipes outward in a circle from the toggle button
+function toggleTheme() {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    if (!document.startViewTransition || prefersReducedMotion) { applyTheme(next); return; }
+
+    const box = document.getElementById('theme-toggle').getBoundingClientRect();
+    const cx = box.left + box.width / 2;
+    const cy = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+
+    root.classList.add('theme-switch');
+    const transition = document.startViewTransition(() => { clearTimeout(stalled); applyTheme(next); });
+    // if the browser never gets a frame to take the snapshot, switch anyway
+    const stalled = setTimeout(() => { transition.skipTransition(); applyTheme(next); }, 600);
+    transition.ready.then(() => {
+        root.animate(
+            { clipPath: [`circle(0px at ${cx}px ${cy}px)`, `circle(${radius}px at ${cx}px ${cy}px)`] },
+            { duration: 520, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+    }).catch(() => {});
+    transition.finished.finally(() => root.classList.remove('theme-switch'));
 }
 
 document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
@@ -64,6 +86,26 @@ const revealObserver = new IntersectionObserver(entries => {
 revealTargets.forEach(el => {
     el.classList.add('reveal');
     revealObserver.observe(el);
+});
+
+// ── Hero figures count up once on load ────────────────────────────────────────
+document.querySelectorAll('.figures dd[data-count]').forEach(el => {
+    if (prefersReducedMotion) return;
+    const target = Number(el.dataset.count);
+    const decimals = Number(el.dataset.decimals || 0);
+    const suffix = el.dataset.suffix || '';
+    const format = v => v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
+    const start = performance.now() + 250;
+    const duration = 1100;
+    el.textContent = format(0);
+    const step = now => {
+        const t = Math.min(Math.max((now - start) / duration, 0), 1);
+        el.textContent = format(target * (1 - Math.pow(1 - t, 4)));
+        if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    // frames stop in a background tab; never leave a half-counted number on the page
+    setTimeout(() => { el.textContent = format(target); }, duration + 600);
 });
 
 // ── Hero figure: simulated price paths ────────────────────────────────────────
@@ -147,7 +189,43 @@ revealTargets.forEach(el => {
             i ? ctx.lineTo(x(i), y(mean)) : ctx.moveTo(x(i), y(mean));
         }
         ctx.stroke();
+
+        // crosshair at the hovered day, with the cross-section marked on it
+        if (hover !== null && hover <= upTo) {
+            const column = paths.map(p => p[hover]).sort((a, b) => a - b);
+            const hx = Math.round(x(hover)) + 0.5;
+            ctx.strokeStyle = ink;
+            ctx.globalAlpha = 0.5;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(hx, 0); ctx.lineTo(hx, h); ctx.stroke();
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = ink;
+            column.forEach(v => { ctx.beginPath(); ctx.arc(hx, y(v), 1.6, 0, Math.PI * 2); ctx.fill(); });
+            const mean = column.reduce((sum, v) => sum + v, 0) / PATHS;
+            ctx.fillStyle = accent;
+            ctx.beginPath(); ctx.arc(hx, y(mean), 3.5, 0, Math.PI * 2); ctx.fill();
+        }
     }
+
+    // caption readout for the hovered day: mean and the middle 90% of the paths
+    const readout = document.getElementById('sim-readout');
+    let hover = null;
+    function describe() {
+        if (!readout) return;
+        if (hover === null) { readout.textContent = ''; return; }
+        const column = paths.map(p => p[hover]).sort((a, b) => a - b);
+        const mean = column.reduce((sum, v) => sum + v, 0) / PATHS;
+        const at = q => column[Math.round(q * (PATHS - 1))];
+        const signed = v => (v >= 1 ? '+' : '−') + Math.abs((v - 1) * 100).toFixed(1) + '%';
+        readout.textContent = `day ${hover} · mean ${signed(mean)} · 5–95% ${signed(at(0.05))} to ${signed(at(0.95))}`;
+    }
+    canvas.addEventListener('pointermove', event => {
+        const box = canvas.getBoundingClientRect();
+        hover = Math.min(STEPS, Math.max(0, Math.round((event.clientX - box.left) / box.width * STEPS)));
+        describe();
+        if (shown >= STEPS) draw(shown);
+    });
+    canvas.addEventListener('pointerleave', () => { hover = null; describe(); draw(shown); });
 
     let shown = STEPS;
     function play() {
@@ -166,6 +244,7 @@ revealTargets.forEach(el => {
         seed = seed % 999 + 1;
         seedLabel.textContent = seed;
         build();
+        describe();
         play();
     }
 
