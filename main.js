@@ -62,11 +62,14 @@ window.addEventListener('scroll', () => {
     masthead.classList.toggle('scrolled', window.scrollY > 8);
 }, { passive: true });
 
-const navLinks = [...document.querySelectorAll('.masthead-nav a')];
+const navLinks = [...document.querySelectorAll('.masthead-nav a, .dock a')];
 const sectionObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         navLinks.forEach(a => a.classList.toggle('active', a.hash === '#' + entry.target.id));
+        // keep the current section's dock button in view on phones
+        const current = document.querySelector('.dock a.active');
+        if (current && current.offsetParent) current.parentElement.scrollTo({ left: current.offsetLeft - 60, behavior: 'smooth' });
     });
 }, { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('main section[id], footer[id]').forEach(s => sectionObserver.observe(s));
@@ -87,6 +90,128 @@ revealTargets.forEach(el => {
     el.classList.add('reveal');
     revealObserver.observe(el);
 });
+
+// ── Feature card tilts toward the pointer ────────────────────────────────────
+// only where there is a real hover, so touch screens keep the flat card
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion) {
+    document.querySelectorAll('.feature').forEach(card => {
+        const terminal = card.querySelector('.terminal');
+        if (!terminal) return;
+        card.addEventListener('pointermove', event => {
+            const box = terminal.getBoundingClientRect();
+            const dx = (event.clientX - (box.left + box.width / 2)) / box.width;
+            const dy = (event.clientY - (box.top + box.height / 2)) / box.height;
+            terminal.style.setProperty('--tilt-x', (Math.max(-1, Math.min(1, -dy)) * 5).toFixed(2) + 'deg');
+            terminal.style.setProperty('--tilt-y', (Math.max(-1, Math.min(1, dx)) * 7).toFixed(2) + 'deg');
+            terminal.style.setProperty('--glare-x', ((dx + 0.5) * 100).toFixed(1) + '%');
+            terminal.style.setProperty('--glare-y', ((dy + 0.5) * 100).toFixed(1) + '%');
+        });
+        card.addEventListener('pointerleave', () => {
+            ['--tilt-x', '--tilt-y'].forEach(name => terminal.style.removeProperty(name));
+        });
+    });
+}
+
+// ── A guitar lick, synthesised ────────────────────────────────────────────────
+// Karplus–Strong: a burst of noise goes round a delay line one period long and is
+// averaged on each pass, which decays the way a plucked string does.
+(function lick() {
+    const button = document.getElementById('lick');
+    if (!button) return;
+    const label = document.getElementById('lick-label');
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) { button.closest('.lick').hidden = true; return; }
+
+    let ctx = null;
+    let stopTimer = 0;
+    let playing = [];
+
+    function pluck(frequency, seconds) {
+        const rate = ctx.sampleRate;
+        const period = Math.round(rate / frequency);
+        const buffer = ctx.createBuffer(1, Math.round(rate * seconds), rate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < period; i++) data[i] = Math.random() * 2 - 1;
+        for (let i = period; i < data.length; i++) data[i] = 0.996 * 0.5 * (data[i - period] + data[i - period + 1]);
+        return buffer;
+    }
+
+    // semitones from A4; A minor pentatonic is 0 3 5 7 10
+    const hz = semitone => 440 * Math.pow(2, semitone / 12);
+    const phrase = [
+        [0, 0.18], [3, 0.18], [5, 0.18], [7, 0.36], [10, 0.18], [12, 0.36],
+        [10, 0.18], [7, 0.18], [5, 0.18], [3, 0.18], [5, 0.36], [0, 0.54],
+        [7, 0.18], [10, 0.18], [12, 0.18], [15, 0.18], [17, 0.36],
+        [15, 1.6, 'bend'], // held note, bent up a whole tone with vibrato
+    ];
+
+    function stop() {
+        clearTimeout(stopTimer);
+        playing.forEach(node => { try { node.stop(); } catch (e) {} });
+        playing = [];
+        button.setAttribute('aria-pressed', 'false');
+        button.classList.remove('playing');
+        label.textContent = 'Play a lick';
+    }
+
+    function play() {
+        ctx = ctx || new AudioCtx();
+        ctx.resume();
+
+        // a little drive, the top end rolled off, and one echo
+        const drive = ctx.createWaveShaper();
+        const curve = new Float32Array(1024);
+        for (let i = 0; i < curve.length; i++) curve[i] = Math.tanh((i / 512 - 1) * 2.4);
+        drive.curve = curve;
+        const tone = ctx.createBiquadFilter();
+        tone.type = 'lowpass';
+        tone.frequency.value = 3400;
+        const echo = ctx.createDelay();
+        echo.delayTime.value = 0.27;
+        const feedback = ctx.createGain();
+        feedback.gain.value = 0.28;
+        const out = ctx.createGain();
+        out.gain.value = 0.22;
+        drive.connect(tone);
+        tone.connect(out);
+        tone.connect(echo);
+        echo.connect(feedback);
+        feedback.connect(echo);
+        echo.connect(out);
+        out.connect(ctx.destination);
+
+        let at = ctx.currentTime + 0.05;
+        phrase.forEach(([semitone, length, bend]) => {
+            const source = ctx.createBufferSource();
+            source.buffer = pluck(hz(semitone), length + 0.5);
+            if (bend) {
+                source.detune.setValueAtTime(0, at);
+                source.detune.linearRampToValueAtTime(200, at + 0.35);
+                const wobble = ctx.createOscillator();
+                const depth = ctx.createGain();
+                wobble.frequency.value = 5.5;
+                depth.gain.setValueAtTime(0, at + 0.35);
+                depth.gain.linearRampToValueAtTime(28, at + 0.8);
+                wobble.connect(depth);
+                depth.connect(source.detune);
+                wobble.start(at);
+                wobble.stop(at + length + 0.5);
+                playing.push(wobble);
+            }
+            source.connect(drive);
+            source.start(at);
+            playing.push(source);
+            at += length;
+        });
+
+        button.setAttribute('aria-pressed', 'true');
+        button.classList.add('playing');
+        label.textContent = 'Stop';
+        stopTimer = setTimeout(stop, (at - ctx.currentTime + 0.9) * 1000);
+    }
+
+    button.addEventListener('click', () => (button.classList.contains('playing') ? stop() : play()));
+})();
 
 // ── Hero figures count up once on load ────────────────────────────────────────
 document.querySelectorAll('.figures dd[data-count]').forEach(el => {
@@ -315,6 +440,12 @@ const commands = [
         if (!reseed) { window.location.href = 'index.html'; return; }
         go('#top')();
         reseed.click();
+    } },
+    { group: 'Actions', label: 'Play a guitar lick', hint: '♪', keywords: 'music guitar solo sound', run: () => {
+        const lick = document.getElementById('lick');
+        if (!lick) { window.location.href = 'index.html#about'; return; }
+        go('#about')();
+        lick.click();
     } },
     { group: 'Actions', label: 'GitHub profile',   hint: '↗', run: open('https://github.com/sameenchand') },
     { group: 'Actions', label: 'LinkedIn profile', hint: '↗', run: open('https://www.linkedin.com/in/sameenchand/') },

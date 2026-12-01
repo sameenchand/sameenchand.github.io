@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Sameen Chand — Software &amp; AI Engineer</title>
     <meta name="description" content="Sameen Chand is a computer science senior at the University of Southern Mississippi (4.0 GPA) building agent platforms, MCP developer tools, applied ML research and quantitative risk tooling.">
     <link rel="canonical" href="https://sameenchand.com.np/">
@@ -684,7 +684,13 @@
                             <li><a href="https://open.spotify.com/search/Metallica" target="_blank" rel="noopener">Metallica</a></li>
                             <li><a href="https://open.spotify.com/search/Steve%20Lacy" target="_blank" rel="noopener">Steve Lacy</a></li>
                         </ul>
-                        <p class="offclock-note"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Also a camera: 35+ published stories as a photographer and videographer for a community newsroom in south Mississippi.</p>
+                        <div class="lick">
+                            <button type="button" id="lick" class="btn btn-line" aria-pressed="false">
+                                <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span id="lick-label">Play a lick</span>
+                            </button>
+                            <span class="lick-note">A minor pentatonic, synthesised in your browser with Karplus–Strong plucked strings. No audio files.</span>
+                        </div>
                     </div>
                     <div class="about-facts">
                         <div class="fact-block">
@@ -730,6 +736,16 @@
             </div>
         </div>
     </footer>
+
+    <!-- Section dock for phones -->
+    <nav class="dock" aria-label="Sections">
+        <a href="#now">Now</a>
+        <a href="#work">Work</a>
+        <a href="#research">Research</a>
+        <a href="#markets">Markets</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+    </nav>
 
     <!-- Command palette -->
     <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
