@@ -112,7 +112,7 @@
                 <dl class="figures">
                     <div><dt>GPA, full-tuition scholar</dt><dd data-count="4" data-decimals="1">4.0</dd></div>
                     <div><dt>MCP servers audited in a registry-wide census</dt><dd data-count="52325">52,325</dd></div>
-                    <div><dt>ship-tracking reports screened in under 10 s</dt><dd data-count="9.2" data-decimals="1" data-suffix="M">9.2M</dd></div>
+                    <div><dt>ship-tracking reports screened for vessels that go dark</dt><dd data-count="9.2" data-decimals="1" data-suffix="M">9.2M</dd></div>
                     <div><dt>AI4ALL research symposium, technical depth</dt><dd>1st</dd></div>
                 </dl>
 
@@ -129,8 +129,8 @@
         <!-- Tape: the numbers from the page below, on one line -->
         <div class="tape" aria-label="Headline numbers from the projects below">
             <div class="tape-track">
-                <ul><li><b>mcpx census</b>52,325 servers contacted</li><li><b>mcpx census</b>44% grade A · 25% grade F</li><li><b>DeepTrace</b>99.5% on ASVspoof 2019 LA</li><li><b>DarkWater</b>9.2M position reports in under 10 s</li><li><b>Portsight</b>26 of 31 fog nights warned</li><li><b>Update or Attack?</b>148 changed facts · 5 defenses</li><li><b>REU detector</b>mAP@50 0.86 validation · 0.74 held-out</li><li><b>Defect detection</b>27,318 functions · 0.65 accuracy</li><li><b>Quant terminal</b>13 tests against closed forms</li><li><b>GPA</b>4.0</li></ul>
-                <ul aria-hidden="true"><li><b>mcpx census</b>52,325 servers contacted</li><li><b>mcpx census</b>44% grade A · 25% grade F</li><li><b>DeepTrace</b>99.5% on ASVspoof 2019 LA</li><li><b>DarkWater</b>9.2M position reports in under 10 s</li><li><b>Portsight</b>26 of 31 fog nights warned</li><li><b>Update or Attack?</b>148 changed facts · 5 defenses</li><li><b>REU detector</b>mAP@50 0.86 validation · 0.74 held-out</li><li><b>Defect detection</b>27,318 functions · 0.65 accuracy</li><li><b>Quant terminal</b>13 tests against closed forms</li><li><b>GPA</b>4.0</li></ul>
+                <ul><li><b>mcpx census</b>52,325 servers contacted</li><li><b>mcpx census</b>44% grade A · 25% grade F</li><li><b>DeepTrace</b>99.5% in-distribution on ASVspoof 2019 LA</li><li><b>DarkWater</b>9.2M position reports · 5,869 vessels</li><li><b>Portsight</b>26 of 31 fog nights warned</li><li><b>Update or Attack?</b>148 changed facts · 8 defenses</li><li><b>REU detector</b>mAP@50 0.86 validation · 0.74 held-out</li><li><b>Defect detection</b>27,318 functions · 0.65 accuracy</li><li><b>Quant terminal</b>13 tests against closed forms</li><li><b>GPA</b>4.0</li></ul>
+                <ul aria-hidden="true"><li><b>mcpx census</b>52,325 servers contacted</li><li><b>mcpx census</b>44% grade A · 25% grade F</li><li><b>DeepTrace</b>99.5% in-distribution on ASVspoof 2019 LA</li><li><b>DarkWater</b>9.2M position reports · 5,869 vessels</li><li><b>Portsight</b>26 of 31 fog nights warned</li><li><b>Update or Attack?</b>148 changed facts · 8 defenses</li><li><b>REU detector</b>mAP@50 0.86 validation · 0.74 held-out</li><li><b>Defect detection</b>27,318 functions · 0.65 accuracy</li><li><b>Quant terminal</b>13 tests against closed forms</li><li><b>GPA</b>4.0</li></ul>
             </div>
         </div>
 
@@ -291,10 +291,10 @@
                         <div class="work-index">04 — Forensic ML</div>
                         <div class="work-body">
                             <h3>DeepTrace — Deepfake Detection for Evidence Review</h3>
-                            <p>Audio and video deepfake detection built with a three-person team through the Mississippi AI Innovation Hub. Uploads are fingerprinted with SHA-256 and every step lands in an append-only audit log. Detectors are frozen foundation encoders (CLIP ViT-L/14 for faces, wav2vec2 XLS-R for speech) with a small trained classifier on top, and each report carries the known error rate with a 95% confidence interval. My part is the web dashboard, the accuracy testing and the report logic.</p>
+                            <p>Audio and video deepfake detection built with a three-person team through the Mississippi AI Innovation Hub. Uploads are fingerprinted with SHA-256 and every step lands in an append-only audit log. Detectors are frozen foundation encoders (CLIP ViT-L/14 for faces, wav2vec2 XLS-R for speech) with a small trained classifier on top, and each report carries the known error rate with a 95% confidence interval. I wrote most of the code: the web console and report logic, and the training, retraining and evaluation of the audio detector.</p>
                             <dl class="evidence">
                                 <div><dt>Result</dt><dd>99.5% accuracy at a 0.27% false-positive rate on ASVspoof 2019 LA (71,237 clips).</dd></div>
-                                <div><dt>Limit</dt><dd>Accuracy drops on datasets it never trained on, mostly as false positives on real footage. Every report states that known error rate instead of hiding it.</dd></div>
+                                <div><dt>Limit</dt><dd>That number is on data like its training set. On real recordings it has never seen, it wrongly flags far too many, and a retrain has cut those false alarms by about a quarter without missing more fakes. Every report states the known error rate instead of hiding it.</dd></div>
                             </dl>
                             <ul class="tags"><li>PyTorch</li><li>CLIP</li><li>wav2vec2</li><li>AWS</li></ul>
                         </div>
@@ -308,7 +308,7 @@
                             <h3>DarkWater — Finding Vessels That Go Dark</h3>
                             <p>Screens public ship-tracking (AIS) data from the Gulf of Mexico for vessels that switch off their transmitters, fake their position, clone an identity or meet at sea. Seven detectors feed an explainable 0–100 risk score, and the console replays traffic and drafts an analyst brief for each vessel.</p>
                             <dl class="evidence">
-                                <div><dt>Result</dt><dd>9.2M position reports from 5,869 vessels processed in under 10 seconds. Learning receiver coverage from the data cut "went silent" alerts by 17%.</dd></div>
+                                <div><dt>Result</dt><dd>9.2M position reports from 5,869 vessels and 108 platforms screened. Learning receiver coverage from the data cut "went silent" alerts by 17%.</dd></div>
                                 <div><dt>Limit</dt><dd>Built on three days of traffic. Alerts are ranked leads for an analyst, not confirmed detections.</dd></div>
                             </dl>
                             <ul class="tags"><li>Python</li><li>FastAPI</li><li>Next.js</li><li>deck.gl</li></ul>
@@ -321,7 +321,7 @@
                         <div class="work-index">06 — Hackathon</div>
                         <div class="work-body">
                             <h3>Portsight — Fog Early Warning for Gulf Ports</h3>
-                            <p>Dense fog shuts down ship movements in the Mississippi Sound with little notice. Portsight is a forecasting pipeline and a pilot-facing app that warns hours ahead, built with a team for the Hatchathon finale.</p>
+                            <p>Dense fog shuts down ship movements in the Mississippi Sound with little notice. Portsight is a forecasting pipeline and a pilot-facing app that warns hours ahead, built by a team of two for the Hatchathon. I led product and design; my teammate built the data pipeline and the model.</p>
                             <dl class="evidence">
                                 <div><dt>Result</dt><dd>On held-out nights from Oct 2023 to Nov 2026 it warned on 26 of 31 dense-fog nights, a median 6.5 hours ahead, and flagged 63% of pre-fog hours against 30% for the weather baseline at the same false-alarm rate.</dd></div>
                                 <div><dt>Limit</dt><dd>31 fog nights is a small test set, and it still raises about one false alarm in five.</dd></div>
@@ -458,6 +458,8 @@
                                 <tr><th scope="row">Agents in the pipeline</th><td>5</td></tr>
                                 <tr><th scope="row">Team</th><td>6 fellows</td></tr>
                                 <tr><th scope="row">Demo</th><td>FastAPI + React</td></tr>
+                                <tr><th scope="row">Mean reading grade, test set (n=48)</th><td>9.0</td></tr>
+                                <tr><th scope="row">Outputs at grade 8 or below</th><td>33% · target 80%</td></tr>
                             </tbody>
                         </table>
                     </li>
