@@ -872,6 +872,7 @@ em { font-style: italic; }
 }
 .toolkit dt { color: var(--ink-3); font-size: 13px; padding-top: 2px; }
 .toolkit dd { color: var(--ink-2); }
+.toolkit-note { margin-top: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
 
 /* =============================================
    POSTS
